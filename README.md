@@ -1,100 +1,91 @@
-# ALANA Codes Website
+# sentaya.ai: website v3 (light)
 
-A modern, responsive website for ALANA Codes, showcasing AI-driven data compression technology.
+Static site: plain HTML, CSS and JavaScript. No build step. The only outside dependency is Google Fonts (Montserrat).
 
-## Features
+v3 is a copy of v2 with a light theme and shorter copy. v2 (`SentayaWebSite-v2`) keeps the dark navy theme.
 
-- **Modern Design**: Clean, professional design that reflects the technical nature of your business
-- **Responsive Layout**: Works perfectly on all devices (desktop, tablet, mobile)
-- **Interactive Elements**: Smooth animations, hover effects, and dynamic content
-- **Professional Presentation**: Effectively communicates your compression technology and business value
+## Design
 
-## Website Sections
+The design follows the Apple-derived design file (`~/Downloads/DESIGN (1).md`), with Sentaya's lime kept as the accent:
 
-1. **Hero Section**: Eye-catching introduction with key statistics and compression flow visualization
-2. **Problem Section**: Clear explanation of the data processing challenges you solve
-3. **Solution Section**: Three key benefits of your AI-powered compression technology
-4. **Technology Section**: Detailed breakdown of your three core technologies (SW Core, FPGA Core, Microprocessor Integration)
-5. **Use Cases**: Specific applications in satellites, drones, video, and images
-6. **Partners**: Strategic partnerships with ASTRA and IAI
-7. **Contact**: Professional contact information for Daniel and Russlan
+- **Colours**: white `#FFFFFF` and silver `#F5F5F7` bands alternate down the page. Text `#1D1D1F`, secondary text `#6E6E73`, lines `#D2D2D7`, links `#0066CC`.
+  Lime `#9FC90A` is used as a fill (buttons, dots). Where lime would be text, it darkens to `#4D6B00` so it stays readable on white.
+- **Logo**: `assets/img/SentayaLogoDeckPos.png`, the presentation decks' logo with the white wordmark turned dark for the white nav.
+  The original white version is `SentayaLogoDeckNeg.png`.
+- **Type**: Montserrat (400–700), with the system sans as fallback. Headlines 600, body 400. Body text 17 px;
+  the hero headline is up to 80 px and section headlines up to 56 px. Headlines are centred.
+- **Shape**: no rounded corners. As in the presentations (PowerPoint `snip2DiagRect`), cards, panels, media and buttons have
+  their top-left and bottom-right corners cut at 45° (`--cut-sm` 6 px, `--cut` 14 px, `--cut-lg` 24 px, done with `clip-path`).
+  Labels use the decks' marker: three slanted bars in #A0C90B, #6C921B and #517700. Flat fills, no shadows.
+- **Hero**: the video fills the first screen behind the headline, with a dark scrim so the white text stays readable.
+  Partner logos sit in a white strip right below it.
+- **Nav**: sticky, frosted white (`backdrop-filter: saturate(180%) blur(20px)`).
+- **Spacing**: the 8 px scale (`--space-1` to `--space-17`).
 
-## Technical Features
+Every value lives in `assets/css/tokens.css`. The other stylesheets refer to token names, not raw values.
 
-- **Smooth Scrolling**: Navigation links smoothly scroll to sections
-- **Mobile Navigation**: Hamburger menu for mobile devices
-- **Animations**: Cards animate in as users scroll down the page
-- **Counter Animation**: Hero statistics animate from 0 to target values
-- **Parallax Effects**: Subtle background movement for visual interest
-- **Active Navigation**: Current section is highlighted in the navigation
-
-## Files Structure
+## Structure
 
 ```
-AlanaWebSite/
-├── index.html          # Main HTML structure
-├── styles.css          # All styling and responsive design
-├── script.js           # Interactive features and animations
-└── README.md           # This documentation file
+index.html                Homepage
+assets/css/tokens.css     Design tokens (colour, type, spacing, shape, motion, layout)
+assets/css/chrome.css     Shared nav, buttons, labels and footer (sy-* classes), used by every page
+assets/css/site.css       Homepage sections
+assets/js/site.js         Nav on scroll, mobile menu, active section, reveal on scroll, hero video pause and play
+assets/js/bench.js        Benchmark pages: plays muted clip videos while they are on screen
+assets/video/             Hero background video (hero.mp4, hero-960.mp4 for phones, hero-poster.jpg)
+assets/img/               Logos (Sentaya, ASTRA, Starburst)
+favicon.png  404.html  robots.txt  sitemap.xml  CNAME
+benchmarks/
+  bench-theme.css         Puts the three benchmark pages on the tokens
+  venice/                 SNTV vs x265, three Venice drone scenes
+  drone/                  SNTV vs x264, 1920×1200 drone flight clip
+  image-lab/              Satellite image lab, four 2048×2048 scenes
 ```
 
-## How to Use
+All three benchmark pages are linked from the homepage and nav and are in the sitemap.
 
-1. **Open the website**: Simply open `index.html` in any modern web browser
-2. **Navigate**: Use the top navigation menu to jump to different sections
-3. **Mobile**: The website automatically adapts to mobile devices with a hamburger menu
-4. **Customize**: Edit the HTML, CSS, or JavaScript files to make changes
+The benchmark pages were originally single self-contained HTML files (17–78 MB, with all media base64-encoded inside).
+Each page now loads its videos and images from `media/` or `assets/` next to it, so the pages themselves are 30–560 KB
+and video streams instead of downloading up front. Page content and numbers are unchanged. Each page loads
+`tokens.css`, `chrome.css` and `bench-theme.css` after its own styles and shares the site nav.
 
-## Customization Options
+## Preview locally
 
-### Colors
-- Primary Blue: `#2563eb` (used for headings and accents)
-- Secondary Purple: `#764ba2` (used in gradients)
-- Accent Yellow: `#fbbf24` (used for CTAs and highlights)
+Use a local web server rather than opening the file directly. The Image Lab reads pixel data from its images,
+which browsers block on `file://` pages.
 
-### Content
-- **Text**: Edit content directly in the HTML file
-- **Images**: Replace Font Awesome icons with your own images
-- **Contact Info**: Update contact details in the contact section
-- **Statistics**: Modify the compression ratios and percentages in the hero section
+```
+cd SentayaWebSite-v3
+python3 -m http.server 8000
+# open http://localhost:8000
+```
 
-### Styling
-- **Fonts**: Currently uses Inter font family (easily changeable in CSS)
-- **Layout**: Grid-based responsive design that adapts to content
-- **Animations**: Adjust timing and effects in the JavaScript file
+## Deploy
 
-## Browser Compatibility
+Upload the whole folder as the site root (`CNAME` is set to `sentaya.ai` for GitHub Pages).
+Total size is about 90 MB, almost all of it benchmark media; the largest single file is about 6.5 MB.
 
-- Chrome (recommended)
-- Firefox
-- Safari
-- Edge
-- Mobile browsers (iOS Safari, Chrome Mobile)
+## Content rules
 
-## Performance Features
+- Public numbers are only the ones a visitor can check on the site: 48–58% vs x265 (Venice), 49% vs x264 (drone flight),
+  5.4–8.0× vs 12-bit raw (satellite lab), and 2 codecs delivered to IAI. The decks' 2–5× range is not used until a public benchmark shows it.
+- Copy follows the copywriting skill's rules: no stacked slogan fragments, no "not X but Y", no numbered eyebrows on every section,
+  headlines that state a fact.
+- No personal phone numbers; contact is by email. Investors get their own "request the deck" email link.
+- Third-party figures carry their source on the card where they appear.
+- Not on the public site: pricing, revenue scenarios, fundraising, unsigned purchase orders, named competitors.
+- v3 copy: one idea per sentence, no side notes. The frame-loss diagram and the after-pilot path cards were cut from the homepage.
+  Honest caveats stay, shortened: the DCVC-RT reference and estimated bitrate on the Venice page.
+- Removed from v1 because no current source backs them: <30 ms latency, 125 FPS, 20× sensor-data codec, FDA-approved application.
 
-- **Optimized CSS**: Efficient selectors and minimal repaints
-- **Smooth Animations**: Uses CSS transforms and opacity for performance
-- **Responsive Images**: Font Awesome icons scale perfectly on all devices
-- **Minimal JavaScript**: Lightweight interactions without heavy frameworks
+## Open decisions
 
-## Future Enhancements
-
-Consider adding:
-- **Contact Form**: Interactive contact form for inquiries
-- **Blog Section**: Company updates and technical articles
-- **Case Studies**: Detailed success stories and implementations
-- **Team Section**: Introduce your team members
-- **Newsletter Signup**: Collect email addresses for updates
-
-## Support
-
-The website is built with standard web technologies:
-- HTML5 for structure
-- CSS3 for styling and animations
-- Vanilla JavaScript for interactivity
-- No external dependencies required
-
-All code is well-commented and easy to modify for future updates.
-
-
+- **Benchmark footnotes**: the Venice page says the SNTV column uses DCVC-RT reference measurements with estimated bitrate.
+- **Footage rights**: confirm the Venice footage and the drone flight clip may be published.
+- **Hero video (v3)**: an FPV dive down city towers into a street, from `~/Downloads/videoplayback (1).webm` (25.4 s, 30 fps;
+  1080p 7.8 MB, 540p 2.7 MB for phones). This is third-party footage: get a licence from its creator before the site goes live,
+  or swap back to Sentaya's own film (still used in v2). A bank's logo is visible on one building.
+- **IAI name and logo**: confirm written permission to name IAI as a paid-pilot customer.
+- **Missing proof to add when available**: a packet-loss video for the frame-damage claim, Jetson speed and latency,
+  team photos, a customer quote, and procurement facts (on-premises training, data handling, export status).

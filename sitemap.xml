@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-	<url>
-		<loc>https://alanacodes.com/alanacodes_new</loc>
-		<lastmod>2025-07-03T12:06:13+00:00</lastmod>
-	</url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<url><loc>https://sentaya.ai/</loc><lastmod>2026-12-13</lastmod></url>
+	<url><loc>https://sentaya.ai/benchmarks/venice/index.html</loc><lastmod>2026-12-13</lastmod></url>
+	<url><loc>https://sentaya.ai/benchmarks/drone/index.html</loc><lastmod>2026-12-13</lastmod></url>
+	<url><loc>https://sentaya.ai/benchmarks/image-lab/index.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>

@@ -1,0 +1,129 @@
+/* ============================================================
+   Sentaya AI: design tokens (v3, light)
+   Follows the Apple-derived DESIGN.md (Downloads/DESIGN (1).md):
+   white and silver backgrounds, #1D1D1F text, rounded cards,
+   pill buttons, weights 400 and 600.
+   Sentaya lime stays the brand accent: as a fill, and as a
+   darker "ink" tone when it has to be read as text on white.
+   Every other stylesheet references these names, never raw values.
+   ============================================================ */
+
+:root {
+    color-scheme: light;
+
+    /* Colour */
+    --color-bg:            #FFFFFF;
+    --color-bg-alt:        #F5F5F7;   /* silver section */
+    --color-bg-deep:       #F5F5F7;
+    --color-surface:       #FFFFFF;   /* card on a silver section */
+    --color-surface-alt:   #F5F5F7;   /* card on a white section */
+    --color-surface-2:     #FFFFFF;
+    --color-surface-solid: #FFFFFF;
+    --color-navy:          #1D1D1F;
+    --color-navy-mid:      #F5F5F7;
+    --color-line:          #D2D2D7;
+    --color-line-soft:     rgba(0, 0, 0, 0.08);
+    --color-line-strong:   #86868B;
+    --color-text:          #1D1D1F;
+    --color-text-muted:    #6E6E73;   /* 5.1:1 on white */
+    --color-text-subtle:   #6E6E73;
+    --color-text-faint:    #86868B;   /* large or decorative text only */
+    --color-link:          #0066CC;   /* 5.6:1 on white */
+    --color-link-hover:    #0071E3;
+    --color-accent:        #9FC90A;   /* Sentaya lime: fills, marks, buttons */
+    --color-accent-hover:  #B4DC1E;
+    --color-accent-ink:    #4D6B00;   /* lime as readable text: 6.4:1 on white */
+    --color-accent-tint:   rgba(159, 201, 10, 0.14);
+    --color-accent-line:   rgba(77, 107, 0, 0.35);
+    --color-accent-glow:   rgba(159, 201, 10, 0.35);
+    --color-on-accent:     #1D1D1F;
+    --color-danger:        #B64400;
+    --color-danger-tint:   rgba(182, 68, 0, 0.10);
+    --color-reference:     #86868B;   /* the baseline codec in charts */
+    --color-scrim:         rgba(255, 255, 255, 0.78);
+    --color-media:         #000000;   /* behind videos */
+
+    /* Type: Montserrat (Google Fonts), system sans as fallback */
+    --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-display: "Montserrat", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+
+    --text-xs:   12px;   /* captions, legal */
+    --text-sm:   14px;   /* labels, nav */
+    --text-base: 17px;   /* body */
+    --text-lg:   21px;   /* lead paragraphs */
+    --text-xl:   24px;   /* card headings */
+    --text-2xl:  28px;   /* small section headings */
+    --text-3xl:  48px;   /* figures */
+
+    --text-display: clamp(44px, 6.6vw, 80px);
+    --text-section: clamp(34px, 4.6vw, 56px);
+    --text-figure:  clamp(36px, 4vw, var(--text-3xl));
+
+    --weight-regular: 400;
+    --weight-medium:  600;   /* DESIGN.md uses 400 and 600 */
+
+    --leading-display: 1.05;
+    --leading-tight:   1.2;
+    --leading-body:    1.47;
+    --tracking-display: -0.02em;
+    --tracking-tight:   -0.01em;
+    --tracking-mono:    0;
+
+    /* Spacing: 4px base */
+    --space-1:  1px;
+    --space-2:  2px;
+    --space-3:  8px;
+    --space-4:  12px;
+    --space-5:  14px;
+    --space-6:  16px;
+    --space-7:  18px;
+    --space-8:  20px;
+    --space-9:  24px;
+    --space-10: 32px;
+    --space-11: 48px;
+    --space-12: 56px;
+    --space-13: 80px;
+    --space-14: 96px;
+    --space-15: 112px;
+    --space-16: 120px;
+    --space-17: 144px;
+
+    /* Shape: DESIGN.md radii */
+    /* Shape: square edges with two opposite corners cut at 45°, as in the presentations (snip2DiagRect) */
+    --radius:      0;
+    --radius-lg:   0;
+    --radius-sm:   0;
+    --radius-pill: 0;
+    --radius-full: 0;
+    --cut-sm:      6px;     /* buttons, chips */
+    --cut:         14px;    /* cards, panels */
+    --cut-lg:      24px;    /* large media */
+    /* The three greens of the deck's slanted-bar marker */
+    --deck-green-1: #A0C90B;
+    --deck-green-2: #6C921B;
+    --deck-green-3: #517700;
+    --shadow:      0 4px 24px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.10);
+    --glow-accent: 0 0 0 var(--space-1) var(--color-accent-line);
+    --blur-glass:  saturate(180%) blur(20px);
+    --border:        var(--space-1) solid var(--color-line);
+    --border-soft:   var(--space-1) solid var(--color-line-soft);
+    --border-strong: var(--space-1) solid var(--color-line-strong);
+
+    /* Motion */
+    --duration-fast:   0.1s;
+    --duration-base:   0.2s;
+    --duration-reveal: 0.4s;
+    --delay-reveal:    0s;
+    --ease-out: cubic-bezier(0, 0, 0.5, 1);
+    --transition-colors: color var(--duration-fast) linear, border-color var(--duration-fast) linear, background-color var(--duration-fast) linear;
+
+    /* Layout */
+    --container: 1180px;
+    --gutter:    clamp(var(--space-8), 4vw, var(--space-11));
+    --nav-h:     52px;
+    --section-y: clamp(var(--space-13), 9vw, var(--space-17));
+    --control-h: 44px;
+    --control-h-sm: 36px;
+}
