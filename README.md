@@ -8,7 +8,7 @@ v3 is a copy of v2 with a light theme and shorter copy. v2 (`SentayaWebSite-v2`)
 
 The design follows the Apple-derived design file (`~/Downloads/DESIGN (1).md`), with Sentaya's lime kept as the accent:
 
-- **Colours**: white `#FFFFFF` and silver `#F5F5F7` bands alternate down the page. Text `#1D1D1F`, secondary text `#6E6E73`, lines `#D2D2D7`, links `#0066CC`.
+- **Colours**: white `#FFFFFF` and silver `#F5F5F7` bands alternate down the page. Text `#1D1D1F`, secondary text `#37373A`, lines `#D2D2D7`, links in brand green `#4D6B00`.
   Lime `#9FC90A` is used as a fill (buttons, dots). Where lime would be text, it darkens to `#4D6B00` so it stays readable on white.
 - **Logo**: `assets/img/SentayaLogoDeckPos.png`, the presentation decks' logo with the white wordmark turned dark for the white nav.
   The original white version is `SentayaLogoDeckNeg.png`.
@@ -38,9 +38,9 @@ assets/img/               Logos (Sentaya, ASTRA, Starburst)
 favicon.png  404.html  robots.txt  sitemap.xml  CNAME
 benchmarks/
   bench-theme.css         Puts the three benchmark pages on the tokens
-  venice/                 SNTV vs x265, three Venice drone scenes
-  drone/                  SNTV vs x264, 1920×1200 drone flight clip
-  image-lab/              Satellite image lab, four 2048×2048 scenes
+  venice/                 Drone demo: Sentaya vs H.265, three drone scenes (Venice footage)
+  drone/                  Missile demo: Sentaya vs H.264, 1920×1200 clip
+  image-lab/              Satellite demo: image lab, four 2048×2048 scenes
 ```
 
 All three benchmark pages are linked from the homepage and nav and are in the sitemap.
@@ -72,7 +72,9 @@ Total size is about 90 MB, almost all of it benchmark media; the largest single 
   5.4–8.0× vs 12-bit raw (satellite lab), and 2 codecs delivered to IAI. The decks' 2–5× range is not used until a public benchmark shows it.
 - Copy follows the copywriting skill's rules: no stacked slogan fragments, no "not X but Y", no numbered eyebrows on every section,
   headlines that state a fact.
-- No personal phone numbers; contact is by email. Investors get their own "request the deck" email link.
+- No personal phone numbers. Contact goes through the evaluation form (`#evaluate`), which posts to FormSubmit and is
+  emailed to daniel@sentaya.ai. The first submission sends an activation email to that inbox: click its link once.
+  Investors pick "Investor: request the deck" in the same form.
 - Third-party figures carry their source on the card where they appear.
 - Not on the public site: pricing, revenue scenarios, fundraising, unsigned purchase orders, named competitors.
 - v3 copy: one idea per sentence, no side notes. The frame-loss diagram and the after-pilot path cards were cut from the homepage.
@@ -83,9 +85,10 @@ Total size is about 90 MB, almost all of it benchmark media; the largest single 
 
 - **Benchmark footnotes**: the Venice page says the SNTV column uses DCVC-RT reference measurements with estimated bitrate.
 - **Footage rights**: confirm the Venice footage and the drone flight clip may be published.
-- **Hero video (v3)**: an FPV dive down city towers into a street, from `~/Downloads/videoplayback (1).webm` (25.4 s, 30 fps;
-  1080p 7.8 MB, 540p 2.7 MB for phones). This is third-party footage: get a licence from its creator before the site goes live,
-  or swap back to Sentaya's own film (still used in v2). A bank's logo is visible on one building.
+- **Hero video (v3)**: `Sentaya_Hero_BG_15s.mp4` from the user (15 s defense montage: soldier, FPV pilot, drone, convoy,
+  command room, Earth at night). 1920×1080, 3.3 MB; 960×540 for phones, 0.8 MB. Confirm the rights to every shot in it.
+- **Benchmark video labels**: the Venice and drone comparison videos had "SNTV" and "x265"/"x264" burned in. New labels
+  ("Sentaya", "H.265", "H.264") were drawn over them; the originals are kept outside the site.
 - **IAI name and logo**: confirm written permission to name IAI as a paid-pilot customer.
 - **Missing proof to add when available**: a packet-loss video for the frame-damage claim, Jetson speed and latency,
   team photos, a customer quote, and procurement facts (on-premises training, data handling, export status).

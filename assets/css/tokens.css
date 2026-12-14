@@ -25,11 +25,11 @@
     --color-line-soft:     rgba(0, 0, 0, 0.08);
     --color-line-strong:   #86868B;
     --color-text:          #1D1D1F;
-    --color-text-muted:    #6E6E73;   /* 5.1:1 on white */
-    --color-text-subtle:   #6E6E73;
-    --color-text-faint:    #86868B;   /* large or decorative text only */
-    --color-link:          #0066CC;   /* 5.6:1 on white */
-    --color-link-hover:    #0071E3;
+    --color-text-muted:    #37373A;   /* 11.6:1 on white, 10.6:1 on silver */
+    --color-text-subtle:   #37373A;
+    --color-text-faint:    #5A5A5F;   /* 5.1:1: secondary text and figures */
+    --color-link:          #4D6B00;   /* brand green ink: 6.4:1 on white */
+    --color-link-hover:    #3A5200;
     --color-accent:        #9FC90A;   /* Sentaya lime: fills, marks, buttons */
     --color-accent-hover:  #B4DC1E;
     --color-accent-ink:    #4D6B00;   /* lime as readable text: 6.4:1 on white */
@@ -123,7 +123,7 @@
     --container: 1180px;
     --gutter:    clamp(var(--space-8), 4vw, var(--space-11));
     --nav-h:     52px;
-    --section-y: clamp(var(--space-13), 9vw, var(--space-17));
+    --section-y: clamp(var(--space-11), 4.5vw, 72px);
     --control-h: 44px;
     --control-h-sm: 36px;
 }

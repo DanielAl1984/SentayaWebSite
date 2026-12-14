@@ -3,27 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sentaya AI · AI video compression for defense platforms</title>
-<meta name="description" content="Sentaya trains a video codec on your sensor's data in about six weeks. It runs on your existing hardware and needs 48–58% less bitrate than H.265 at matched PSNR. Paid pilot with IAI.">
+<title>Sentaya AI | AI video compression for defense platforms</title>
+<meta name="description" content="Sentaya builds AI codecs for mission video, still imagery and sensor data, trained on your sensor in a few weeks. In open benchmarks its video codec needs 48-58% less bitrate than H.265 at the same quality. Paid pilot with IAI.">
 <link rel="canonical" href="https://sentaya.ai/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sentaya.ai/">
-<meta property="og:title" content="Sentaya AI · AI video compression for defense platforms">
-<meta property="og:description" content="A codec trained on your sensor in about six weeks. 48–58% less bitrate than H.265 at matched PSNR in open benchmarks.">
+<meta property="og:title" content="Sentaya AI | AI video compression for defense platforms">
+<meta property="og:description" content="AI codecs for mission video, imagery and sensor data, trained on your sensor in a few weeks. 48-58% less bitrate than H.265 at the same quality on drone footage.">
 <meta property="og:image" content="https://sentaya.ai/assets/img/SentayaBigLogo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Sentaya AI","url":"https://sentaya.ai/","logo":"https://sentaya.ai/assets/img/SentayaBigLogo.png","description":"AI video and image compression for defense platforms.","email":"daniel@sentaya.ai","address":{"@type":"PostalAddress","streetAddress":"Menachem Begin 144, 38th floor","addressLocality":"Tel Aviv-Yafo","addressCountry":"IL"},"sameAs":["https://www.linkedin.com/company/sentaya-ai"]}
+{"@context":"https://schema.org","@type":"Organization","name":"Sentaya AI","url":"https://sentaya.ai/","logo":"https://sentaya.ai/assets/img/SentayaBigLogo.png","description":"AI video, image and sensor-data compression for defense platforms.","email":"daniel@sentaya.ai","address":{"@type":"PostalAddress","streetAddress":"Menachem Begin 144, 38th floor","addressLocality":"Tel Aviv-Yafo","addressCountry":"IL"},"sameAs":["https://www.linkedin.com/company/sentaya-ai"]}
 </script>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preload" as="image" href="assets/video/hero-poster.jpg?v=4">
+<link rel="preload" as="image" href="assets/video/hero-poster.jpg?v=7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/chrome.css">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/tokens.css?v=6">
+<link rel="stylesheet" href="assets/css/chrome.css?v=6">
+<link rel="stylesheet" href="assets/css/site.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -37,15 +37,14 @@
         </a>
         <nav class="sy-menu" aria-label="Primary">
             <ul class="sy-links" id="menu">
-                <li><a href="#demo">Demo</a></li>
-                <li><a href="#how">How it works</a></li>
                 <li><a href="#applications">Applications</a></li>
                 <li><a href="#benchmarks">Benchmarks</a></li>
-                <li><a href="#validation">Validation</a></li>
+                <li><a href="#codecs">Codecs</a></li>
+                <li><a href="#how">How it works</a></li>
                 <li><a href="#team">Team</a></li>
             </ul>
         </nav>
-        <a class="sy-btn sy-btn--sm sy-nav-cta" href="mailto:daniel@sentaya.ai?subject=Technical%20evaluation%20request">Request evaluation</a>
+        <a class="sy-btn sy-btn--sm sy-nav-cta" href="#evaluate">Request evaluation</a>
         <button class="sy-nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
             <span></span><span></span>
         </button>
@@ -54,23 +53,23 @@
 
 <main id="main" tabindex="-1">
 
-<!-- Hero: full-bleed background video -->
+<!-- Hero: defense footage from the Sentaya film -->
 <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero-bg" aria-hidden="true">
         <video class="hero-media" id="heroVideo" autoplay muted loop playsinline preload="auto"
-               poster="assets/video/hero-poster.jpg?v=4" tabindex="-1">
-            <source src="assets/video/hero-960.mp4?v=4" type="video/mp4" media="(max-width: 760px)">
-            <source src="assets/video/hero.mp4?v=4" type="video/mp4">
+               poster="assets/video/hero-poster.jpg?v=7" tabindex="-1">
+            <source src="assets/video/hero-960.mp4?v=7" type="video/mp4" media="(max-width: 760px)">
+            <source src="assets/video/hero.mp4?v=7" type="video/mp4">
         </video>
     </div>
     <div class="container hero-in">
         <div class="hero-text">
             <span class="sy-label sy-label--plain">AI compression for defense</span>
-            <h1 id="hero-title">Mission video, images and data on <em>half the bandwidth.</em></h1>
-            <p class="hero-lead">One codec, trained on your sensor in about six weeks. It runs on the hardware you already fly.</p>
+            <h1 id="hero-title">Mission video on <em>half the bandwidth.</em></h1>
+            <p class="hero-lead">AI codecs for live video, still imagery and sensor data. Trained on your sensor in a few weeks, running on NVIDIA Jetson today.</p>
             <div class="hero-actions">
-                <a class="sy-btn" href="mailto:daniel@sentaya.ai?subject=Technical%20evaluation%20request">Request evaluation</a>
-                <a class="sy-more" href="#demo">Watch the demo</a>
+                <a class="sy-btn" href="#evaluate">Request evaluation</a>
+                <a class="sy-more" href="#benchmarks">See the results</a>
             </div>
         </div>
     </div>
@@ -85,109 +84,71 @@
         <ul class="partners" aria-label="Partners">
             <li class="partners-note">Paid pilot with</li>
             <li><span class="wordmark" aria-label="IAI, Israel Aerospace Industries">IAI</span></li>
-            <li><img src="assets/img/AstraLogo.png" alt="ASTRA" width="100" height="26"></li>
-            <li><img src="assets/img/StarburstLogo.png" alt="Starburst Aerospace" class="invert" width="100" height="26"></li>
+            <li><img src="assets/img/AstraLogo.png" alt="ASTRA accelerator" width="879" height="630"></li>
+            <li><img src="assets/img/StarburstLogoWide.png" alt="Starburst Aerospace" width="1230" height="300"></li>
             <li class="partners-note">Runs on <b>NVIDIA Jetson</b></li>
         </ul>
     </div>
 </div>
 
-<!-- Figures -->
+<!-- Figures: every number names its codec, data and baseline -->
 <section class="band band--alt band--figures" aria-label="Key figures">
     <div class="container">
         <div class="figures">
-            <div class="figure" data-reveal><div class="figure-num">48–58%</div><p>less bitrate than H.265</p></div>
-            <div class="figure" data-reveal><div class="figure-num">2</div><p>codecs delivered to IAI</p></div>
-            <div class="figure" data-reveal><div class="figure-num">6 wks</div><p>to a trained codec</p></div>
-            <div class="figure" data-reveal><div class="figure-num">8 wks</div><p>paid pilot on your data</p></div>
-        </div>
-    </div>
-</section>
-
-<!-- Demo -->
-<section class="band" id="demo" aria-labelledby="demo-title">
-    <div class="container">
-        <div class="head" data-reveal>
-            <h2 id="demo-title">H.265 quality at <em>half the bitrate.</em></h2>
-            <p>Venice drone footage, matched on PSNR. Sentaya needs 48–58% less bitrate.</p>
-        </div>
-        <div class="media-frame" data-reveal>
-            <video class="demo-video" controls muted loop playsinline preload="metadata" data-autoplay
-                   poster="benchmarks/venice/media/hero.jpg"
-                   aria-label="Venice drone footage: Sentaya versus x265 at matched PSNR">
-                <source src="benchmarks/venice/media/same-psnr.mp4" type="video/mp4">
-                <p>Your browser can't play this video. <a href="benchmarks/venice/index.html">Open the Venice benchmark</a>.</p>
-            </video>
-        </div>
-        <p class="center"><a class="sy-more" href="benchmarks/venice/index.html">Open the Venice benchmark</a></p>
-    </div>
-</section>
-
-<!-- Problem -->
-<section class="band band--alt" id="problem" aria-labelledby="problem-title">
-    <div class="container">
-        <div class="head" data-reveal>
-            <h2 id="problem-title">The sensor sees more than the link can send.</h2>
-            <p>Whatever doesn't fit is never sent.</p>
-        </div>
-        <div class="tiles">
-            <div class="tile" data-reveal>
-                <h3>Imaging satellite</h3>
-                <div class="gap"><span>4,500</span><i aria-label="to">→</i><b>465</b><small>Mbit/s</small></div>
-                <p>Camera to downlink</p>
+            <div class="figure" data-reveal>
+                <div class="figure-num">48-58%</div>
+                <p>less bitrate than H.265</p>
+                <small>Video codec, 3 drone scenes, same quality (PSNR)</small>
             </div>
-            <div class="tile" data-reveal>
-                <h3>Interceptor seeker</h3>
-                <div class="gap"><span>48</span><i aria-label="to">→</i><b>~10</b><small>Mbit/s</small></div>
-                <p>IR video to telemetry link</p>
+            <div class="figure" data-reveal>
+                <div class="figure-num">5.4-8.0×</div>
+                <p>smaller than 12-bit raw</p>
+                <small>Image codec, 4 satellite tiles at 43.9-49.2 dB PSNR</small>
             </div>
-            <div class="tile" data-reveal>
-                <h3>Drone at 4 miles</h3>
-                <div class="gap"><span>10.8</span><i aria-label="to">→</i><b>3.3</b><small>Mbit/s</small></div>
-                <p>Video link, 1 mile to 4 miles</p>
+            <div class="figure" data-reveal>
+                <div class="figure-num">2</div>
+                <p>codecs delivered to IAI</p>
+                <small>One for interceptor video, one for satellite imagery</small>
+            </div>
+            <div class="figure" data-reveal>
+                <div class="figure-num">2-3 wks</div>
+                <p>typical pilot</p>
+                <small>Depends on scope and data readiness</small>
             </div>
         </div>
-        <p class="note">Sources: CNES (Pléiades), DRDO (DSJ 2023), Purdue (DroNet 2020).</p>
-    </div>
-</section>
-
-<!-- How it works -->
-<section class="band" id="how" aria-labelledby="how-title">
-    <div class="container">
-        <div class="head" data-reveal>
-            <h2 id="how-title">A codec trained on <em>your sensor.</em></h2>
-            <p>Delivered as software for the GPU, FPGA or SoC you already have.</p>
-        </div>
-        <ol class="steps">
-            <li class="step" data-reveal><span class="step-when">Weeks 0–4</span><h3>Your data</h3><p>Real or simulated video from your sensor.</p></li>
-            <li class="step" data-reveal><span class="step-when">Weeks 4–6</span><h3>Training</h3><p>Our engine fits the codec to your sensor and link.</p></li>
-            <li class="step is-final" data-reveal><span class="step-when">Weeks 6–8</span><h3>Testing</h3><p>Tested on your data to lab acceptance.</p></li>
-        </ol>
-        <p class="note center">After the pilot: integration in months 2–6, qualification in months 6–12, then a license per platform.</p>
     </div>
 </section>
 
 <!-- Applications -->
-<section class="band band--alt" id="applications" aria-labelledby="apps-title">
+<section class="band" id="applications" aria-labelledby="apps-title">
     <div class="container">
         <div class="head" data-reveal>
             <h2 id="apps-title">Built for interceptors, satellites and drones.</h2>
         </div>
         <div class="cards cards--3">
-            <article class="card" data-reveal>
-                <h3>Interceptors</h3>
-                <p>Seeker video reaches the ground, so engineers can see why a shot missed.</p>
-                <div class="card-fig"><b>1</b><span>codec delivered to IAI</span></div>
+            <article class="card card--media" data-reveal>
+                <img src="assets/img/apps/interceptors.jpg" alt="An interceptor missile launching from a mobile launcher" loading="lazy" width="1200" height="800">
+                <div class="card-body">
+                    <h3>Interceptors</h3>
+                    <p>Seeker video reaches the ground over the telemetry link the interceptor already has.</p>
+                    <div class="card-fig"><b>49%</b><span>less bitrate than H.264 at 38.2 dB PSNR, on one 1920×1200 missile clip</span></div>
+                </div>
             </article>
-            <article class="card" data-reveal>
-                <h3>Satellites</h3>
-                <p>More imagery through every ground-station pass.</p>
-                <div class="card-fig"><b>5.4–8.0×</b><span>smaller than 12-bit raw</span></div>
+            <article class="card card--media" data-reveal>
+                <img src="assets/img/apps/satellites.jpg" alt="A spacecraft in orbit above Earth" loading="lazy" width="1200" height="800">
+                <div class="card-body">
+                    <h3>Satellites</h3>
+                    <p>More imagery through every ground-station pass.</p>
+                    <div class="card-fig"><b>5.4-8.0×</b><span>smaller than packed 12-bit raw, on four satellite tiles at 43.9-49.2 dB PSNR</span></div>
+                </div>
             </article>
-            <article class="card" data-reveal>
-                <h3>Drones</h3>
-                <p>Video keeps flowing as the link weakens.</p>
-                <div class="card-fig"><b>49%</b><span>less bitrate than H.264</span></div>
+            <article class="card card--media" data-reveal>
+                <img src="assets/img/apps/drones.jpg" alt="A soldier holding a small FPV drone" loading="lazy" width="1200" height="800">
+                <div class="card-body">
+                    <h3>Drones</h3>
+                    <p>Video keeps flowing as the link weakens.</p>
+                    <div class="card-fig"><b>48-58%</b><span>less bitrate than H.265 at the same PSNR, on three drone scenes</span></div>
+                </div>
             </article>
         </div>
         <p class="note center">Also for ground robots, unmanned boats and security cameras.</p>
@@ -195,7 +156,7 @@
 </section>
 
 <!-- Benchmarks -->
-<section class="band" id="benchmarks" aria-labelledby="bench-title">
+<section class="band band--alt" id="benchmarks" aria-labelledby="bench-title">
     <div class="container">
         <div class="head" data-reveal>
             <h2 id="bench-title">Check the results yourself.</h2>
@@ -205,9 +166,9 @@
             <a class="card card--link" href="benchmarks/venice/index.html" data-reveal>
                 <img src="benchmarks/venice/media/hero.jpg" alt="" loading="lazy" width="1440" height="810">
                 <div class="card-body">
-                    <div class="card-num">48–58%</div>
-                    <h3>Venice drone scenes</h3>
-                    <p>Sentaya vs H.265</p>
+                    <div class="card-num">48-58%</div>
+                    <h3>Drone</h3>
+                    <p>Video codec vs H.265. Three drone scenes at the same PSNR.</p>
                     <span class="sy-more">Open</span>
                 </div>
             </a>
@@ -215,21 +176,124 @@
                 <img src="benchmarks/drone/media/hero.jpg" alt="" loading="lazy" width="1440" height="900">
                 <div class="card-body">
                     <div class="card-num">49%</div>
-                    <h3>Drone flight</h3>
-                    <p>Sentaya vs H.264</p>
+                    <h3>Missile</h3>
+                    <p>Video codec vs H.264. One 1920×1200 missile clip at 38.2 dB PSNR.</p>
                     <span class="sy-more">Open</span>
                 </div>
             </a>
             <a class="card card--link" href="benchmarks/image-lab/index.html" data-reveal>
                 <img src="benchmarks/image-lab/assets/card.jpg" alt="" loading="lazy" width="1188" height="648">
                 <div class="card-body">
-                    <div class="card-num">5.4–8.0×</div>
-                    <h3>Satellite image lab</h3>
-                    <p>Smaller than 12-bit raw</p>
+                    <div class="card-num">5.4-8.0×</div>
+                    <h3>Satellite</h3>
+                    <p>Image codec vs packed 12-bit raw. Four tiles at 43.9-49.2 dB PSNR.</p>
                     <span class="sy-more">Open</span>
                 </div>
             </a>
         </div>
+        <dl class="explain" data-reveal>
+            <div>
+                <dt>PSNR, in dB</dt>
+                <dd>How closely the decoded picture matches the original. Higher is closer. Two videos at the same PSNR are equally faithful, so the one that needs less data wins.</dd>
+            </div>
+            <div>
+                <dt>Mbit/s</dt>
+                <dd>Megabits per second: how much of the radio link a video stream uses. A link that carries 3 Mbit/s cannot send a 6 Mbit/s stream.</dd>
+            </div>
+            <div>
+                <dt>H.264 and H.265</dt>
+                <dd>The standard video codecs inside most cameras, phones and military video links today.</dd>
+            </div>
+        </dl>
+    </div>
+</section>
+
+<!-- Problem -->
+<section class="band" id="problem" aria-labelledby="problem-title">
+    <div class="container">
+        <div class="head" data-reveal>
+            <h2 id="problem-title">The sensor sees more than the link can send.</h2>
+            <p>Whatever doesn't fit is never sent.</p>
+        </div>
+        <div class="tiles">
+            <div class="tile" data-reveal>
+                <h3>Imaging satellite</h3>
+                <div class="gap"><span>4,500</span><i aria-label="to">→</i><b>465</b><small>Mbit/s</small></div>
+                <p>Camera output vs downlink</p>
+            </div>
+            <div class="tile" data-reveal>
+                <h3>Interceptor seeker</h3>
+                <div class="gap"><span>48</span><i aria-label="to">→</i><b>~10</b><small>Mbit/s</small></div>
+                <p>IR video vs telemetry link</p>
+            </div>
+            <div class="tile" data-reveal>
+                <h3>Drone at 4 miles</h3>
+                <div class="gap"><span>10.8</span><i aria-label="to">→</i><b>3.3</b><small>Mbit/s</small></div>
+                <p>Video link at 1 mile vs 4 miles</p>
+            </div>
+        </div>
+        <p class="note">Sources: CNES (Pléiades), DRDO (DSJ 2023), Purdue (DroNet 2020).</p>
+    </div>
+</section>
+
+<!-- Codecs -->
+<section class="band band--alt" id="codecs" aria-labelledby="codecs-title">
+    <div class="container">
+        <div class="head" data-reveal>
+            <h2 id="codecs-title">Three codecs, <em>one training engine.</em></h2>
+            <p>Each codec is trained on data from your sensor, then built for your hardware.</p>
+        </div>
+        <div class="cards cards--3">
+            <article class="card" data-reveal>
+                <span class="card-kicker">Video codec</span>
+                <h3>Live video</h3>
+                <p>EO and IR video from drones, seekers and gimbal cameras, streamed over the mission link.</p>
+                <div class="card-fig"><b>48-58%</b><span>less bitrate than H.265 at the same PSNR, on three drone scenes</span></div>
+            </article>
+            <article class="card" data-reveal>
+                <span class="card-kicker">Image codec</span>
+                <h3>Still imagery</h3>
+                <p>Single frames and satellite imagery, including 12-bit panchromatic data.</p>
+                <div class="card-fig"><b>5.4-8.0×</b><span>smaller than packed 12-bit raw, on four satellite tiles at 43.9-49.2 dB PSNR</span></div>
+            </article>
+            <article class="card" data-reveal>
+                <span class="card-kicker">Sensor-data codec</span>
+                <h3>Sampled signals</h3>
+                <p>Sampled sensor signals and serial data streams that share the same link.</p>
+                <div class="card-fig card-fig--plain"><b>On your data</b><span>No public benchmark yet. We evaluate it on recordings from your sensor.</span></div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="band" id="how" aria-labelledby="how-title">
+    <div class="container">
+        <div class="head" data-reveal>
+            <h2 id="how-title">A tested codec in <em>a few weeks.</em></h2>
+            <p>Typically 2-3 weeks, depending on scope and data readiness.</p>
+        </div>
+        <ol class="steps">
+            <li class="step" data-reveal><span class="step-when">Step 1</span><h3>Your data</h3><p>Real or simulated recordings from your sensor.</p></li>
+            <li class="step" data-reveal><span class="step-when">Step 2</span><h3>Training</h3><p>Our engine fits the codec to your sensor and your link budget.</p></li>
+            <li class="step is-final" data-reveal><span class="step-when">Step 3</span><h3>Testing</h3><p>We test it on your data against your acceptance criteria.</p></li>
+        </ol>
+        <div class="hw" data-reveal>
+            <div class="hw-col">
+                <h3><span class="hw-dot hw-dot--now" aria-hidden="true"></span>Supported today</h3>
+                <ul>
+                    <li><b>NVIDIA Jetson</b> modules on board the platform</li>
+                    <li><b>NVIDIA RTX</b> GPUs at the ground station</li>
+                </ul>
+            </div>
+            <div class="hw-col hw-col--plan">
+                <h3><span class="hw-dot" aria-hidden="true"></span>On the roadmap</h3>
+                <ul>
+                    <li><b>FPGA</b> deployment, planned and not yet available</li>
+                </ul>
+            </div>
+        </div>
+        <p class="note center">After the pilot: integration on your platform, qualification, then a license per platform.</p>
     </div>
 </section>
 
@@ -249,7 +313,7 @@
             <div class="card" data-reveal>
                 <div class="card-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1.5"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/></svg></div>
                 <h3>Runs at the edge</h3>
-                <p>On NVIDIA Jetson and RTX GPUs today. FPGA next.</p>
+                <p>Running on NVIDIA Jetson and RTX GPUs today.</p>
             </div>
             <div class="card" data-reveal>
                 <div class="card-mark"><img src="assets/img/AstraLogo.png" alt="" width="72" height="52" loading="lazy"></div>
@@ -267,46 +331,107 @@
             <h2 id="team-title">The team that took Sentaya from accelerator to IAI orders in <em>6 months.</em></h2>
             <p>Video engineering at Elbit Systems, DSP research at Fraunhofer, AI leadership, 14 years of defense programs and two exits.</p>
         </div>
-        <div class="cards cards--4">
-            <article class="card person" data-reveal>
-                <div class="initials" aria-hidden="true">DY</div>
-                <h3>Daniel Yagudaev</h3>
-                <p class="role">CEO, co-founder</p>
-                <p>Video engineer at Elbit Systems. DSP researcher at Fraunhofer.</p>
+        <div class="team">
+            <article class="person" data-reveal>
+                <img class="portrait" src="assets/img/team/daniel.jpg" alt="Portrait of Daniel Yagudaev" width="480" height="480" loading="lazy">
+                <div class="person-body">
+                    <h3>Daniel Yagudaev</h3>
+                    <p class="role">CEO, co-founder</p>
+                    <p class="bio">Video engineer at Elbit Systems. DSP researcher at Fraunhofer. M.Sc. in signal processing and ML.</p>
+                </div>
             </article>
-            <article class="card person" data-reveal>
-                <div class="initials" aria-hidden="true">SB</div>
-                <h3>Sagiv Bar</h3>
-                <p class="role">CTO</p>
-                <p>Head of AI and Data at a navigation company. Major, IDF.</p>
+            <article class="person" data-reveal>
+                <img class="portrait" src="assets/img/team/sagiv.jpg" alt="Portrait of Sagiv Bar" width="480" height="480" loading="lazy">
+                <div class="person-body">
+                    <h3>Sagiv Bar</h3>
+                    <p class="role">CTO, co-founder</p>
+                    <p class="bio">Head of AI and Data at a navigation company. M.Sc. in AI engineering. Major, IDF.</p>
+                </div>
             </article>
-            <article class="card person" data-reveal>
-                <div class="initials" aria-hidden="true">RA</div>
-                <h3>Ruslan Abramov</h3>
-                <p class="role">COO, co-founder</p>
-                <p>14 years in defense and medical device programs.</p>
+            <article class="person" data-reveal>
+                <img class="portrait" src="assets/img/team/ruslan.jpg" alt="Portrait of Ruslan Abramov" width="480" height="480" loading="lazy">
+                <div class="person-body">
+                    <h3>Ruslan Abramov</h3>
+                    <p class="role">COO, co-founder</p>
+                    <p class="bio">14 years in defense and medical device programs. Project manager at Hermon Labs.</p>
+                </div>
             </article>
-            <article class="card person" data-reveal>
-                <div class="initials" aria-hidden="true">HG</div>
-                <h3>Hai Gur</h3>
-                <p class="role">Go-to-market</p>
-                <p>Built a company to acquisition. Two exits.</p>
+            <article class="person" data-reveal>
+                <img class="portrait" src="assets/img/team/hai.jpg" alt="Portrait of Hai Gur" width="480" height="480" loading="lazy">
+                <div class="person-body">
+                    <h3>Hai Gur</h3>
+                    <p class="role">Go-to-market</p>
+                    <p class="bio">Took a company from zero to acquisition. Two exits and 20 years in tech.</p>
+                </div>
             </article>
         </div>
     </div>
 </section>
 
-<!-- Contact -->
-<section class="band band--alt" id="contact" aria-labelledby="contact-title">
+<!-- Evaluation request -->
+<section class="band band--alt" id="evaluate" aria-labelledby="evaluate-title">
     <div class="container">
-        <div class="cta" data-reveal>
-            <h2 id="contact-title">Start an 8-week pilot on <em>your data.</em></h2>
-            <p>Technical details and demos under NDA.</p>
-            <div class="hero-actions">
-                <a class="sy-btn" href="mailto:daniel@sentaya.ai?subject=Technical%20evaluation%20request">Request evaluation</a>
-                <a class="sy-more" href="mailto:daniel@sentaya.ai?subject=Investor%20deck%20request">Investors: request the deck</a>
+        <div class="evaluate">
+            <div class="evaluate-intro" data-reveal>
+                <h2 id="evaluate-title">Request an evaluation on <em>your data.</em></h2>
+                <p>A pilot typically takes 2-3 weeks, depending on scope and data readiness. Technical details and demos are shared under NDA.</p>
+                <ul class="evaluate-points">
+                    <li>Real sensor recordings, or simulated data when yours are restricted.</li>
+                    <li>A tested codec for NVIDIA Jetson or RTX GPUs at the end.</li>
+                    <li>Investors can use the same form to request the deck.</li>
+                </ul>
             </div>
-            <p class="cta-mail"><a href="mailto:daniel@sentaya.ai">daniel@sentaya.ai</a><span aria-hidden="true">·</span><a href="mailto:ruslan@sentaya.ai">ruslan@sentaya.ai</a></p>
+
+            <!--
+                Submissions go to FormSubmit (formsubmit.co), which emails them to daniel@sentaya.ai.
+                The first submission sends an activation email to that address: click its link once.
+                To use another inbox or service, change data-endpoint.
+            -->
+            <form class="eval-form" id="evalForm" method="post" action="https://formsubmit.co/daniel@sentaya.ai"
+                  data-endpoint="https://formsubmit.co/ajax/daniel@sentaya.ai" novalidate data-reveal>
+                <div class="field">
+                    <label for="ef-name">Name <span class="req" aria-hidden="true">*</span></label>
+                    <input id="ef-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="ef-name-err">
+                    <p class="field-error" id="ef-name-err" hidden></p>
+                </div>
+                <div class="field">
+                    <label for="ef-email">Work email <span class="req" aria-hidden="true">*</span></label>
+                    <input id="ef-email" name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="ef-email-err">
+                    <p class="field-error" id="ef-email-err" hidden></p>
+                </div>
+                <div class="field">
+                    <label for="ef-company">Company <span class="req" aria-hidden="true">*</span></label>
+                    <input id="ef-company" name="company" type="text" autocomplete="organization" required maxlength="160" aria-describedby="ef-company-err">
+                    <p class="field-error" id="ef-company-err" hidden></p>
+                </div>
+                <div class="field">
+                    <label for="ef-app">Application <span class="req" aria-hidden="true">*</span></label>
+                    <select id="ef-app" name="application" required aria-describedby="ef-app-err">
+                        <option value="">Choose one</option>
+                        <option>Interceptors</option>
+                        <option>Satellites</option>
+                        <option>Drones</option>
+                        <option>Ground robots</option>
+                        <option>Unmanned boats</option>
+                        <option>Security cameras</option>
+                        <option>Other</option>
+                        <option>Investor: request the deck</option>
+                    </select>
+                    <p class="field-error" id="ef-app-err" hidden></p>
+                </div>
+                <div class="field field--full">
+                    <label for="ef-msg">Message <span class="opt">(optional)</span></label>
+                    <textarea id="ef-msg" name="message" rows="4" maxlength="1000" aria-describedby="ef-msg-hint ef-msg-err" placeholder="Sensor, resolution, link rate, target hardware"></textarea>
+                    <p class="field-hint" id="ef-msg-hint">Up to 1,000 characters.</p>
+                    <p class="field-error" id="ef-msg-err" hidden></p>
+                </div>
+                <div class="hp" aria-hidden="true"><label for="ef-hp">Leave this empty</label><input id="ef-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
+                <div class="field field--full form-actions">
+                    <button class="sy-btn" type="submit">Request evaluation</button>
+                    <p class="form-legal"><span class="req" aria-hidden="true">*</span> Required. We use your details only to reply to this request.</p>
+                </div>
+                <div class="form-status" id="evalStatus" role="status" aria-live="polite" tabindex="-1" hidden></div>
+            </form>
         </div>
     </div>
 </section>
@@ -318,42 +443,41 @@
         <div class="sy-footer-top">
             <div>
                 <img src="assets/img/SentayaLogoDeckPos.png" alt="Sentaya AI" width="216" height="28" loading="lazy">
-                <p class="sy-footer-tagline">AI video compression for defense.</p>
+                <p class="sy-footer-tagline">AI compression for mission video, imagery and sensor data.</p>
             </div>
             <div>
                 <h2>Company</h2>
                 <ul>
-                    <li><a href="#how">How it works</a></li>
                     <li><a href="#applications">Applications</a></li>
-                    <li><a href="#validation">Validation</a></li>
+                    <li><a href="#codecs">Codecs</a></li>
                     <li><a href="#team">Team</a></li>
                 </ul>
             </div>
             <div>
                 <h2>Benchmarks</h2>
                 <ul>
-                    <li><a href="benchmarks/venice/index.html">Venice · H.265</a></li>
-                    <li><a href="benchmarks/drone/index.html">Drone flight · H.264</a></li>
-                    <li><a href="benchmarks/image-lab/index.html">Satellite lab</a></li>
+                    <li><a href="benchmarks/venice/index.html">Drone, H.265</a></li>
+                    <li><a href="benchmarks/drone/index.html">Missile, H.264</a></li>
+                    <li><a href="benchmarks/image-lab/index.html">Satellite</a></li>
                 </ul>
             </div>
             <div>
                 <h2>Contact</h2>
                 <address>Menachem Begin 144, 38th floor<br>Tel Aviv-Yafo, Israel</address>
                 <ul class="sy-footer-gap">
-                    <li><a href="mailto:daniel@sentaya.ai">daniel@sentaya.ai</a></li>
-                    <li><a href="mailto:daniel@sentaya.ai?subject=Investor%20deck%20request">Investor deck request</a></li>
+                    <li><a href="#evaluate">Request evaluation</a></li>
+                    <li><a href="#evaluate">Investor deck request</a></li>
                     <li><a href="https://www.linkedin.com/company/sentaya-ai" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sy-sr-only"> (opens in a new tab)</span></a></li>
                 </ul>
             </div>
         </div>
         <div class="sy-footer-bottom">
             <p>© 2026 Sentaya AI. All rights reserved.</p>
-            <p>Bitrate results are Sentaya measurements at matched PSNR.</p>
+            <p>Video results compare Sentaya's video codec with H.265 (x265) or H.264 (x264) at the same RGB PSNR. Sentaya bitrates are estimates from reference measurements. Image ratios are against packed 12-bit raw. Each benchmark page gives its method.</p>
         </div>
     </div>
 </footer>
 
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v=6" defer></script>
 </body>
 </html>

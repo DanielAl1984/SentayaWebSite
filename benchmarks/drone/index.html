@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Sentaya AI's SNTV benchmark on a 1920×1200 drone flight clip, against x264.">
-<title>SNTV vs x264 · Drone flight benchmark · Sentaya AI</title>
+<meta name="description" content="Sentaya AI benchmark on a 1920×1200 missile video clip, against H.264.">
+<title>Missile video: Sentaya vs H.264 | Sentaya AI</title>
 <style>
 :root {
   color-scheme: light;
@@ -148,7 +148,7 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
 <link rel="stylesheet" href="../bench-theme.css">
 </head>
 <body id="top" class="sy-sntv">
-<a class="sy-skip" href="#bench-main">Skip to content</a><header class="sy-nav sy-nav--sub"><div class="sy-nav-in"><a class="sy-logo" href="../../index.html" aria-label="Sentaya AI home"><img src="../../assets/img/SentayaLogoDeckPos.png" alt="Sentaya AI" width="216" height="28"></a><nav class="sy-links" aria-label="Benchmarks"><a class="sy-home" href="../../index.html#benchmarks">All benchmarks</a><a href="../venice/index.html">Venice · x265</a><a href="../drone/index.html" aria-current="page">Drone flight · x264</a><a href="../image-lab/index.html">Satellite lab</a></nav><a class="sy-btn sy-btn--sm sy-nav-cta" href="mailto:daniel@sentaya.ai?subject=Technical%20evaluation%20request"><span class="sy-hide-sm">Request evaluation</span><span class="sy-show-sm">Contact</span><svg class="sy-icon sy-icon--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></header>
+<a class="sy-skip" href="#bench-main">Skip to content</a><header class="sy-nav sy-nav--sub"><div class="sy-nav-in"><a class="sy-logo" href="../../index.html" aria-label="Sentaya AI home"><img src="../../assets/img/SentayaLogoDeckPos.png" alt="Sentaya AI" width="216" height="28"></a><nav class="sy-links" aria-label="Benchmarks"><a class="sy-home" href="../../index.html#benchmarks">All benchmarks</a><a href="../venice/index.html">Drone, H.265</a><a href="../drone/index.html" aria-current="page">Missile, H.264</a><a href="../image-lab/index.html">Satellite</a></nav><a class="sy-btn sy-btn--sm sy-nav-cta" href="../../index.html#evaluate"><span class="sy-hide-sm">Request evaluation</span><span class="sy-show-sm">Contact</span><svg class="sy-icon sy-icon--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></header>
 <main id="bench-main">
   <section class="hero" aria-labelledby="title">
     <img class="hero-image" src="media/hero.jpg" alt="" fetchpriority="high">
@@ -156,7 +156,7 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
       <p class="eyebrow">Sentaya vs H.264</p>
       <h1 id="title">Same PSNR at <span>49% less bitrate.</span></h1>
       <p class="hero-byline">By Sagiv Bar, CTO of Sentaya</p>
-      <p class="hero-copy"><strong id="hero-saving"></strong> less bitrate on a 1920×1200 drone flight clip.</p>
+      <p class="hero-copy"><strong id="hero-saving"></strong> less bitrate on a 1920×1200 missile video clip.</p>
       <div class="hero-actions"><a class="cta" href="#comparison">Compare results</a><a class="secondary-link" href="#watch">Watch the video</a></div>
     </div>
   </section>
@@ -168,11 +168,11 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
     </div>
     <div class="panel comparison" tabindex="0" aria-label="Compression ratios at matched RGB PSNR">
       <table>
-        <thead><tr><th scope="col">Scene</th><th scope="col">RGB PSNR (dB)<br>SNTV / x264</th><th scope="col" class="sntv">SNTV<br>Compression</th><th scope="col">x264<br>Compression</th><th scope="col">Bitrate saved</th></tr></thead>
+        <thead><tr><th scope="col">Scene</th><th scope="col">RGB PSNR (dB)<br>Sentaya / H.264</th><th scope="col" class="sntv">Sentaya<br>Compression</th><th scope="col">H.264<br>Compression</th><th scope="col">Bitrate saved</th></tr></thead>
         <tbody id="comparison-row"></tbody>
       </table>
     </div>
-    <p class="footnote">Baseline: uncompressed RGB24. SNTV rates are entropy estimates; x264 rates are measured.</p>
+    <p class="footnote">Baseline: uncompressed RGB24. Sentaya rates are entropy estimates; H.264 rates are measured.</p>
   </section>
 
   <section class="section wrap" id="watch" aria-labelledby="watch-title">
@@ -191,7 +191,7 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
     <div class="heading"><div><h2 id="detail-view-title">1:1 crops of the same region</h2></div><p>The same region from each version, at similar bitrate.</p></div>
     <div class="panel scene-panel">
       <div class="scene-content">
-        <div class="media-labels" aria-hidden="true"><span>Original</span><span>SNTV</span><span>x264</span></div>
+        <div class="media-labels" aria-hidden="true"><span>Original</span><span>Sentaya</span><span>H.264</span></div>
         <video class="clip-video" id="crop-video" controls loop muted playsinline preload="none" aria-label="Side-by-side crops from the original and both reconstructions"></video>
         <div class="clip-summaries" id="clip-summaries"></div>
         <div class="still-title"><h3>Frame 48</h3><p>640×360 source pixels per crop</p></div>
@@ -203,17 +203,17 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
   <section class="section wrap" id="details" aria-labelledby="details-title">
     <div class="heading">
       <div><h2 id="details-title">The bitrate curve</h2></div>
-      <p>Mean PSNR over 301 frames. The dashed line is SNTV's highest measured PSNR.</p>
+      <p>Mean PSNR over 301 frames. The dashed line is Sentaya's highest measured PSNR.</p>
     </div>
     <div class="panel chart-panel">
-      <div class="chart-legend"><span>SNTV</span><span>x264 High · medium</span><small class="chart-scale">Log bitrate · normalized to 30 fps</small></div>
+      <div class="chart-legend"><span>Sentaya</span><span>H.264 (H.264 High, medium)</span><small class="chart-scale">Log bitrate, normalized to 30 fps</small></div>
       <svg id="rd" role="img" aria-labelledby="chart-title chart-desc"></svg>
       <p class="chart-summary" id="chart-summary"></p>
     </div>
     <details class="panel details compact-table">
       <summary>Bitrate at each matched PSNR</summary>
       <div class="detail-table"><table id="matched-range"></table></div>
-      <p class="footnote">x264 rates are interpolated within its measured curve.</p>
+      <p class="footnote">H.264 rates are interpolated within its measured curve.</p>
     </details>
     <details class="panel details compact-table">
       <summary>All measured operating points</summary>
@@ -221,7 +221,7 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
     </details>
   </section>
 </main>
-<footer><div class="wrap">Sentaya AI · SNTV demonstration · Drone flight clip · 1920×1200 · 301 frames</div></footer>
+<footer><div class="wrap">Sentaya AI, missile video demonstration, 1920×1200, 301 frames</div></footer>
 <script id="benchmark-data" type="application/json">{"reference":[{"label":"q0","bpp":0.000907496468164886,"ratio":26446.38391654805,"mbps":0.06272615587955693,"psnr":31.081063190618245,"min_psnr":28.30836183124469,"msssim":0.896614786002327,"msssim_db":9.855415689634828,"i_bpp":0.008492608612113527,"p_bpp":0.0006468396934587472},{"label":"q7","bpp":0.00146010663946482,"ratio":16437.15558255172,"mbps":0.10092257091980834,"psnr":31.992949966350153,"min_psnr":28.809057637931286,"msssim":0.9137331237428609,"msssim_db":10.641559275776162,"i_bpp":0.012169246170255874,"p_bpp":0.0010920949717400418},{"label":"q15","bpp":0.0025840319903799834,"ratio":9287.810711844471,"mbps":0.17860829117506444,"psnr":33.121769015714406,"min_psnr":29.593158521919026,"msssim":0.9323640214248353,"msssim_db":11.698222221052621,"i_bpp":0.01937331993314955,"p_bpp":0.002007080514683435},{"label":"q23","bpp":0.004738671390062638,"ratio":5064.710764778892,"mbps":0.32753696648112957,"psnr":34.40574374374021,"min_psnr":30.67491360240144,"msssim":0.9485106185029115,"msssim_db":12.882823249918529,"i_bpp":0.03011452287038167,"p_bpp":0.003866649002422809},{"label":"q31","bpp":0.008670950970996478,"ratio":2767.86249631416,"mbps":0.5993361311152765,"psnr":35.734995349606656,"min_psnr":31.968722677325022,"msssim":0.9611537432749802,"msssim_db":14.106508240185905,"i_bpp":0.04605503985087077,"p_bpp":0.0073862743771863654},{"label":"q39","bpp":0.015187455962882707,"ratio":1580.2514956194545,"mbps":1.0497569561544526,"psnr":36.97521256951338,"min_psnr":33.38800229527431,"msssim":0.970051146424886,"msssim_db":15.23619797499417,"i_bpp":0.06877014829847547,"p_bpp":0.01334612632935718},{"label":"q47","bpp":0.026120034853969392,"ratio":918.8349148145484,"mbps":1.8054168091063645,"psnr":38.18859098505685,"min_psnr":34.8859495150263,"msssim":0.9765219217122987,"msssim_db":16.293374535574007,"i_bpp":0.09982579879760742,"p_bpp":0.023587190732194886},{"label":"q55","bpp":0.04443428562751508,"ratio":540.1234578448688,"mbps":3.0712978225738423,"psnr":39.419884480607934,"min_psnr":36.47223748373111,"msssim":0.9814552532081984,"msssim_db":17.317790921101924,"i_bpp":0.1441274656507704,"p_bpp":0.041008403152489124},{"label":"q63","bpp":0.07356348212014358,"ratio":326.2488303748768,"mbps":5.084707884144324,"psnr":40.67965586969083,"min_psnr":38.03302804906415,"msssim":0.9854465239863855,"msssim_db":18.370332655621844,"i_bpp":0.20540137820773655,"p_bpp":0.06903297022709913}],"x264":[{"label":"crf46","bpp":0.006199139442598745,"ratio":3871.5051052213375,"mbps":0.4284845182724253,"psnr":29.737760157046655,"min_psnr":27.51804567953839,"msssim":0.8499355088436722,"msssim_db":8.23722060050168,"i_bpp":0.02712847222222222,"p_bpp":0.005479918384879725,"i_frames":10},{"label":"crf42","bpp":0.009746908453303803,"ratio":2462.3192179326343,"mbps":0.6737063122923589,"psnr":31.664050926137307,"min_psnr":29.70399584068828,"msssim":0.9013702116931396,"msssim_db":10.059918990193557,"i_bpp":0.04389652777777778,"p_bpp":0.008573382016036656,"i_frames":10},{"label":"crf38","bpp":0.0150078096160945,"ratio":1599.167407764968,"mbps":1.037339800664452,"psnr":33.76619221775286,"min_psnr":31.855691181772336,"msssim":0.9387267006196057,"msssim_db":12.127287336044013,"i_bpp":0.07225486111111111,"p_bpp":0.013040556987399771,"i_frames":10},{"label":"crf34","bpp":0.02423526901070506,"ratio":990.2922880451157,"mbps":1.6751417940199338,"psnr":35.685297960558735,"min_psnr":33.702851259223856,"msssim":0.9602845309184636,"msssim_db":14.010403036088677,"i_bpp":0.11897395833333332,"p_bpp":0.020979643948071783,"i_frames":10},{"label":"crf30","bpp":0.04162136627906977,"ratio":576.6269141450298,"mbps":2.8768688372093023,"psnr":37.52088731076849,"min_psnr":35.52153778033571,"msssim":0.9743477403127474,"msssim_db":15.908743722098912,"i_bpp":0.19158645833333332,"p_bpp":0.03646792668957618,"i_frames":10},{"label":"crf26","bpp":0.07745911775562939,"ratio":309.8408643862431,"mbps":5.353974219269103,"psnr":39.5034587138793,"min_psnr":37.73888132342459,"msssim":0.9834954714854294,"msssim_db":17.823968776617512,"i_bpp":0.2985048611111111,"p_bpp":0.06986304410080184,"i_frames":10},{"label":"crf22","bpp":0.1489920288851975,"ratio":161.08244299762282,"mbps":10.29832903654485,"psnr":41.75827150223274,"min_psnr":40.280202260749846,"msssim":0.989412362987417,"msssim_db":19.752009565031496,"i_bpp":0.4658548611111111,"p_bpp":0.13810327176403206,"i_frames":10},{"label":"crf18","bpp":0.2559241071428571,"ratio":93.77780103616098,"mbps":17.689474285714283,"psnr":43.68734842441994,"min_psnr":42.35147065201357,"msssim":0.9929040448610172,"msssim_db":21.489891388011646,"i_bpp":0.716940625,"p_bpp":0.2400816151202749,"i_frames":10},{"label":"crf14","bpp":0.4276902800849022,"ratio":56.11537394592106,"mbps":29.56195215946844,"psnr":45.52071062606686,"min_psnr":44.360345961728,"msssim":0.9953128206373449,"msssim_db":23.290884271666002,"i_bpp":1.10276875,"p_bpp":0.4044917072355861,"i_frames":10}],"matchedReference":{"label":"q47","bpp":0.026120034853969392,"ratio":918.8349148145484,"mbps":1.8054168091063645,"psnr":38.18859098505685,"min_psnr":34.8859495150263,"msssim":0.9765219217122987,"msssim_db":16.293374535574007,"i_bpp":0.09982579879760742,"p_bpp":0.023587190732194886},"matchedQuality":{"label":"crf28.61","bpp":0.050859496124031005,"ratio":471.888277097186,"mbps":3.5154083720930234,"psnr":38.17983779302734,"min_psnr":36.241952369129294,"msssim":0.9779596607946478,"msssim_db":16.56781725887445,"i_bpp":0.2235798611111111,"p_bpp":0.04492408839251623,"i_frames":10},"matchedBitrate":{"label":"2-pass","bpp":0.026830068752307125,"ratio":894.5187662978401,"mbps":1.8544943521594681,"psnr":35.95371009450824,"min_psnr":34.17016212230866,"msssim":0.9626748787604297,"msssim_db":14.279987729240123,"i_bpp":0.1240326388888889,"p_bpp":0.02348977424589538,"i_frames":10},"matchedRange":[{"label":"q0","psnr":31.081063190618245,"rt_mbps":0.06272615587955693,"x264":0.5911049810034632},{"label":"q7","psnr":31.992949966350153,"rt_mbps":0.10092257091980834,"x264":0.7225037245782648},{"label":"q15","psnr":33.121769015714406,"rt_mbps":0.17860829117506444,"x264":0.904795409952222},{"label":"q23","psnr":34.40574374374021,"rt_mbps":0.32753696648112957,"x264":1.2051276709542038},{"label":"q31","psnr":35.734995349606656,"rt_mbps":0.5993361311152765,"x264":1.697900613707575},{"label":"q39","psnr":36.97521256951338,"rt_mbps":1.0497569561544526,"x264":2.4370211949630494},{"label":"q47","psnr":38.18859098505685,"rt_mbps":1.8054168091063645,"x264":3.5423477229213542},{"label":"q55","psnr":39.419884480607934,"rt_mbps":3.0712978225738423,"x264":5.220153104799465},{"label":"q63","psnr":40.67965586969083,"rt_mbps":5.084707884144324,"x264":7.565606945569061}],"bdPSNR":-67.45043096911103}</script>
 <script>
 const data = JSON.parse(document.getElementById("benchmark-data").textContent);
@@ -246,20 +246,20 @@ if (x264.some(point => point.psnr > cap) && matchedCap?.x264 > 0 && !x264Chart.s
 
 function rateCell(point) {
   return '<span class="metric-main">1:' + Math.round(point.ratio) + '</span>' +
-    '<span class="metric-sub">' + fmt(point.bpp, 4) + ' bpp · ' + fmt(point.mbps) + ' Mbps</span>';
+    '<span class="metric-sub">' + fmt(point.bpp, 4) + ' bpp, ' + fmt(point.mbps) + ' Mbps</span>';
 }
 element("hero-saving").textContent = demoSaving + "%";
-element("comparison-row").innerHTML = '<tr><th scope="row">Drone flight clip</th>' +
+element("comparison-row").innerHTML = '<tr><th scope="row">Missile clip</th>' +
   '<td class="psnr" data-label="RGB PSNR">' + fmt(matchedReference.psnr) + ' / ' + fmt(matchedQuality.psnr) + '</td>' +
-  '<td class="sntv" data-label="SNTV">' + rateCell(matchedReference) + '</td>' +
-  '<td data-label="x264">' + rateCell(matchedQuality) + '</td>' +
+  '<td class="sntv" data-label="Sentaya">' + rateCell(matchedReference) + '</td>' +
+  '<td data-label="H.264">' + rateCell(matchedQuality) + '</td>' +
   '<td data-label="Bitrate saved"><span class="saving">' + demoSaving + '%</span></td></tr>';
 
 function showComparison(mode) {
   const quality = mode === "quality";
   const video = element("comparison-video");
   video.src = mediaUrl(quality ? "grid_psnr" : "grid_bitrate");
-  element("video-caption").textContent = "Top left: original. Top right: SNTV. Bottom left: x264. Bottom right: 1:1 detail. " +
+  element("video-caption").textContent = "Top left: original. Top right: Sentaya. Bottom left: H.264. Bottom right: 1:1 detail. " +
     (quality ? fmt(matchedReference.psnr) + " / " + fmt(matchedQuality.psnr) + " dB at matched quality." :
       fmt(matchedReference.mbps) + " / " + fmt(matchedBitrate.mbps) + " Mbps at similar bitrate.");
   for (const button of document.querySelectorAll("[data-mode]")) {
@@ -272,8 +272,8 @@ for (const button of document.querySelectorAll("[data-mode]")) {
 showComparison("quality");
 element("crop-video").src = mediaUrl("side_x264");
 element("clip-summaries").innerHTML = '<span>Original crop</span>' +
-  [matchedReference, matchedBitrate].map(point => '<span>' + fmt(point.mbps) + ' Mbps · ' + fmt(point.psnr) + ' dB</span>').join("");
-element("stills").innerHTML = [["original","Original"],["rt","SNTV"],["x264","x264"]]
+  [matchedReference, matchedBitrate].map(point => '<span>' + fmt(point.mbps) + ' Mbps, ' + fmt(point.psnr) + ' dB</span>').join("");
+element("stills").innerHTML = [["original","Original"],["rt","Sentaya"],["x264","H.264"]]
   .map(([id, label]) => '<figure><img loading="lazy" src="media/crop_' + id + '.png' +
     '" width="640" height="360" alt="' + label + ', frame 48"><figcaption>' + label + '</figcaption></figure>').join("");
 
@@ -297,8 +297,8 @@ function drawChart() {
   const label = (tx, ty, value, align = "start", color = axisColor) =>
     '<text x="' + tx + '" y="' + ty + '" text-anchor="' + align + '" fill="' + color + '" font-size="11">' + escapeHtml(value) + '</text>';
 
-  let svg = '<title id="chart-title">RGB PSNR vs bitrate</title><desc id="chart-desc">The SNTV and x264 curves are both shown through ' +
-    fmt(cap) + ' dB. The x264 intersection at the ceiling is interpolated from measured data.</desc>';
+  let svg = '<title id="chart-title">RGB PSNR vs bitrate</title><desc id="chart-desc">The Sentaya and H.264 curves are both shown through ' +
+    fmt(cap) + ' dB. The H.264 intersection at the ceiling is interpolated from measured data.</desc>';
   for (let psnr = minPSNR; psnr < cap - 0.5; psnr += 2) {
     svg += axis(padding.left, y(psnr), right, y(psnr)) + label(padding.left - 8, y(psnr) + 4, psnr, "end");
   }
@@ -311,7 +311,7 @@ function drawChart() {
   svg += label(padding.left, 14, "RGB PSNR (dB)") + label(right, 14, fmt(cap) + " dB ceiling", "end", "var(--teal)") +
     label(right, height - 3, "Mbps", "end");
 
-  for (const [points, color, name] of [[x264Chart, "var(--blue)", "x264"], [reference, "var(--teal)", "SNTV"]]) {
+  for (const [points, color, name] of [[x264Chart, "var(--blue)", "H.264"], [reference, "var(--teal)", "Sentaya"]]) {
     const ordered = [...points].sort((first, second) => first.mbps - second.mbps);
     svg += '<polyline fill="none" stroke="' + color + '" stroke-width="2.75" stroke-linejoin="round" points="' +
       ordered.map(point => x(point.mbps) + ',' + y(point.psnr)).join(" ") + '"/>';
@@ -319,7 +319,7 @@ function drawChart() {
       const nameAndSetting = point.interpolated ? name + " interpolated at the ceiling" : name + " " + point.label;
       svg += '<circle cx="' + x(point.mbps) + '" cy="' + y(point.psnr) + '" r="' + (point.interpolated ? 4.3 : 3.6) +
         '" fill="#fff" stroke="' + color + '" stroke-width="2"' + (point.interpolated ? ' stroke-dasharray="2 1.5"' : '') +
-        '><title>' + escapeHtml(nameAndSetting) + ' · ' + fmt(point.mbps, 3) + ' Mbps · ' + fmt(point.psnr) + ' dB</title></circle>';
+        '><title>' + escapeHtml(nameAndSetting) + ', ' + fmt(point.mbps, 3) + ' Mbps, ' + fmt(point.psnr) + ' dB</title></circle>';
     }
   }
   chart.setAttribute("viewBox", "0 0 " + width + " " + height);
@@ -329,16 +329,16 @@ new ResizeObserver(drawChart).observe(chart);
 drawChart();
 
 element("chart-summary").innerHTML = '<strong class="chart-cap">' + fmt(cap) + ' dB ceiling.</strong> ' +
-  'At that PSNR, the SNTV uses ' + fmt(capPoint.mbps) + ' Mbps and the x264 curve crosses at approximately ' +
+  'At that PSNR, the Sentaya uses ' + fmt(capPoint.mbps) + ' Mbps and the H.264 curve crosses at approximately ' +
   fmt(matchedCap.x264) + ' Mbps. RGB PSNR BD-rate is ' + fmt(data.bdPSNR, 1) + '% over the shared quality range.';
 element("matched-range").innerHTML =
-  "<thead><tr><th>SNTV setting</th><th>RGB PSNR (dB)</th><th>SNTV Mbps</th><th>x264 Mbps</th><th>Bitrate saved</th></tr></thead><tbody>" +
+  "<thead><tr><th>Sentaya setting</th><th>RGB PSNR (dB)</th><th>Sentaya Mbps</th><th>H.264 Mbps</th><th>Bitrate saved</th></tr></thead><tbody>" +
   matchedRange.map(point => '<tr><th scope="row">' + escapeHtml(point.label) + '</th><td>' + fmt(point.psnr) + '</td><td class="sntv">' +
-    fmt(point.rt_mbps, 3) + '</td><td>' + (point.x264 ? fmt(point.x264, 3) : '—') + '</td><td>' +
-    (point.x264 ? fmt(percentSaved(point.rt_mbps, point.x264), 0) + '%' : '—') + '</td></tr>').join("") + '</tbody>';
+    fmt(point.rt_mbps, 3) + '</td><td>' + (point.x264 ? fmt(point.x264, 3) : '-') + '</td><td>' +
+    (point.x264 ? fmt(percentSaved(point.rt_mbps, point.x264), 0) + '%' : '-') + '</td></tr>').join("") + '</tbody>';
 element("operating-points").innerHTML =
   "<thead><tr><th>Codec</th><th>Setting</th><th>Mbps</th><th>bpp</th><th>Ratio</th><th>RGB PSNR (dB)</th><th>MS-SSIM</th></tr></thead><tbody>" +
-  [[reference,"SNTV"],[x264,"x264"]].flatMap(([points, name]) => points.map(point =>
+  [[reference,"Sentaya"],[x264,"H.264"]].flatMap(([points, name]) => points.map(point =>
     '<tr><th scope="row">' + name + '</th><td>' + escapeHtml(point.label) + '</td><td>' + fmt(point.mbps, 3) +
     '</td><td>' + fmt(point.bpp, 4) + '</td><td>1:' + Math.round(point.ratio) + '</td><td>' +
     fmt(point.psnr) + '</td><td>' + fmt(point.msssim, 4) + '</td></tr>'

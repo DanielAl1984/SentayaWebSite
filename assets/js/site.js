@@ -98,3 +98,102 @@
         document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-visible'); });
     }
 })();
+
+/* Evaluation request form: validation on blur and submit, then a confirmation.
+   Posts JSON to data-endpoint (FormSubmit). If that fails, offers an email fallback. */
+(function () {
+    'use strict';
+    var form = document.getElementById('evalForm');
+    if (!form) return;
+    var status = document.getElementById('evalStatus');
+    var button = form.querySelector('button[type="submit"]');
+    var inbox = 'daniel@sentaya.ai';
+    var freeMail = /@(gmail|googlemail|yahoo|hotmail|outlook|live|icloud|me|aol|proton|protonmail|gmx|mail|yandex)\.[a-z.]+$/i;
+
+    var rules = {
+        name: function (v) { return v ? '' : 'Enter your name.'; },
+        email: function (v) {
+            if (!v) return 'Enter your work email.';
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Enter an email address like name@company.com.';
+            if (freeMail.test(v)) return 'Use your work email, not a personal address.';
+            return '';
+        },
+        company: function (v) { return v ? '' : 'Enter your company or organization.'; },
+        application: function (v) { return v ? '' : 'Choose the application closest to yours.'; },
+        message: function (v) { return v.length > 1000 ? 'Keep the message under 1,000 characters.' : ''; }
+    };
+
+    function check(field) {
+        var rule = rules[field.name];
+        if (!rule) return true;
+        var msg = rule(field.value.trim());
+        var err = document.getElementById(field.id + '-err');
+        field.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        err.textContent = msg;
+        err.hidden = !msg;
+        return !msg;
+    }
+
+    Array.prototype.forEach.call(form.elements, function (f) {
+        if (!rules[f.name]) return;
+        f.addEventListener('blur', function () { if (f.value.trim() || f.getAttribute('aria-invalid')) check(f); });
+        f.addEventListener('input', function () { if (f.getAttribute('aria-invalid') === 'true') check(f); });
+        f.addEventListener('change', function () { if (f.tagName === 'SELECT') check(f); });
+    });
+
+    function show(kind, title, lines) {
+        status.className = 'form-status is-' + kind;
+        status.innerHTML = '';
+        var h = document.createElement('h3'); h.textContent = title; status.appendChild(h);
+        lines.forEach(function (line) {
+            var p = document.createElement('p'); p.textContent = line.text;
+            if (line.href) { var a = document.createElement('a'); a.href = line.href; a.textContent = line.link; p.appendChild(document.createTextNode(' ')); p.appendChild(a); }
+            status.appendChild(p);
+        });
+        status.hidden = false;
+        status.focus();
+    }
+    function sent(data) {
+        form.classList.add('is-sent');
+        show('success', 'Thank you. Your request has been sent.', [
+            { text: 'We will reply to ' + data.email + ' about ' + (/^Investor/.test(data.application) ? 'the investor deck.' : 'an evaluation for ' + data.company + '.') }
+        ]);
+    }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var first = null;
+        Array.prototype.forEach.call(form.elements, function (f) { if (rules[f.name] && !check(f) && !first) first = f; });
+        if (first) { first.focus(); return; }
+
+        var data = {};
+        Array.prototype.forEach.call(form.elements, function (f) { if (rules[f.name]) data[f.name] = f.value.trim(); });
+        var honey = form.querySelector('[name="_honey"]');
+        if (honey && honey.value) { sent(data); return; }
+
+        var subject = /^Investor/.test(data.application) ? 'Investor deck request: ' + data.company : 'Evaluation request: ' + data.company + ' (' + data.application + ')';
+        var mailto = 'mailto:' + inbox + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(
+            'Name: ' + data.name + '\nWork email: ' + data.email + '\nCompany: ' + data.company + '\nApplication: ' + data.application + (data.message ? '\n\n' + data.message : ''));
+        var payload = {
+            name: data.name, email: data.email, company: data.company, application: data.application, message: data.message,
+            _subject: subject, _replyto: data.email, _template: 'table', _captcha: 'false'
+        };
+
+        button.disabled = true;
+        button.textContent = 'Sending…';
+        status.hidden = true;
+        fetch(form.getAttribute('data-endpoint'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+            .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false || j.success === 'false') throw new Error(j.message || 'HTTP ' + r.status); }); })
+            .then(function () { sent(data); })
+            .catch(function () {
+                show('error', 'Your request was not sent.', [
+                    { text: 'Please try again in a minute, or send it by email instead.', href: mailto, link: 'Email ' + inbox }
+                ]);
+            })
+            .then(function () { button.disabled = false; button.textContent = 'Request evaluation'; });
+    });
+})();
