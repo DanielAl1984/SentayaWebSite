@@ -251,3 +251,24 @@ button:not(.tilegrid *), select, .cta, .pill, .tags span, .saving {
     clip-path: polygon(var(--cut-sm) 0, 100% 0, 100% calc(100% - var(--cut-sm)), calc(100% - var(--cut-sm)) 100%, 0 100%, 0 var(--cut-sm));
 }
 button:focus-visible, select:focus-visible, .cta:focus-visible { outline-offset: calc(-1 * var(--space-3)) !important; }
+
+/* ============================================================
+   Panel hero for the Drone and Missile pages, matching the
+   Satellite lab hero: framed still, white fade from the left,
+   left-aligned eyebrow, title, lead and tag chips.
+   ============================================================ */
+.sy-sntv .panel-hero-sec { padding: 0; }
+.sy-sntv .panel-hero-sec .lab-date { margin: var(--space-10) 0 var(--space-9); font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-text-muted); line-height: 20px; }
+.panel-hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    background-color: var(--color-bg-alt); background-position: center; background-size: cover; background-repeat: no-repeat; color: var(--color-text); text-align: left;
+    padding: clamp(var(--space-10), 5vw, var(--space-13));
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.sy-sntv .panel-hero h1 { font-size: clamp(40px, 5vw, 72px) !important; margin: var(--space-6) 0 var(--space-9); max-width: 16ch; color: var(--color-text); text-wrap: balance; }
+.panel-hero p { margin: 0; max-width: 650px; color: var(--color-text-muted); font-family: var(--font-sans); font-size: var(--text-lg); line-height: 1.38; }
+.panel-hero p strong { color: var(--color-text); font-weight: var(--weight-medium); }
+.panel-hero .panel-hero-byline { margin-top: var(--space-3); font-size: var(--text-sm); }
+.panel-hero .tags { display: flex; gap: 9px; flex-wrap: wrap; margin-top: var(--space-9); }
+.panel-hero .tags span { border: var(--space-1) solid var(--color-line); background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); font-size: var(--text-xs); padding: 5px var(--space-4); }
+@media (max-width: 800px) { .panel-hero { padding: 32px 24px; } }

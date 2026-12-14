@@ -148,22 +148,22 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
 <link rel="stylesheet" href="../bench-theme.css">
 </head>
 <body id="top" class="sy-sntv">
-<a class="sy-skip" href="#bench-main">Skip to content</a><header class="sy-nav sy-nav--sub"><div class="sy-nav-in"><a class="sy-logo" href="../../index.html" aria-label="Sentaya AI home"><img src="../../assets/img/SentayaLogoDeckPos.png" alt="Sentaya AI" width="216" height="28"></a><nav class="sy-links" aria-label="Benchmarks"><a class="sy-home" href="../../index.html#benchmarks">All benchmarks</a><a href="../venice/index.html">Drone, H.265</a><a href="../drone/index.html" aria-current="page">Missile, H.264</a><a href="../image-lab/index.html">Satellite</a></nav><a class="sy-btn sy-btn--sm sy-nav-cta" href="../../index.html#evaluate"><span class="sy-hide-sm">Request evaluation</span><span class="sy-show-sm">Contact</span><svg class="sy-icon sy-icon--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></header>
+<a class="sy-skip" href="#bench-main">Skip to content</a><header class="sy-nav sy-nav--sub"><div class="sy-nav-in"><a class="sy-logo" href="../../index.html" aria-label="Sentaya AI home"><img src="../../assets/img/SentayaLogoDeckPos.png" alt="Sentaya AI" width="216" height="28"></a><nav class="sy-links" aria-label="Benchmarks"><a class="sy-home" href="../../index.html#benchmarks">All benchmarks</a><a href="../venice/index.html">Drone</a><a href="../drone/index.html" aria-current="page">Missile</a><a href="../image-lab/index.html">Satellite</a></nav><a class="sy-btn sy-btn--sm sy-nav-cta" href="../../index.html#evaluate"><span class="sy-hide-sm">Request evaluation</span><span class="sy-show-sm">Contact</span><svg class="sy-icon sy-icon--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></header>
 <main id="bench-main">
-  <section class="hero" aria-labelledby="title">
-    <img class="hero-image" src="media/hero.jpg" alt="" fetchpriority="high">
-    <div class="wrap">
-      <p class="eyebrow">Sentaya vs H.264</p>
-      <h1 id="title">Same PSNR at <span>49% less bitrate.</span></h1>
-      <p class="hero-byline">By Sagiv Bar, CTO of Sentaya</p>
-      <p class="hero-copy"><strong id="hero-saving"></strong> less bitrate on a 1920×1200 missile video clip.</p>
-      <div class="hero-actions"><a class="cta" href="#comparison">Compare results</a><a class="secondary-link" href="#watch">Watch the video</a></div>
+  <section class="panel-hero-sec wrap" aria-labelledby="title">
+    <p class="lab-date">Missile</p>
+    <div class="panel-hero" style="background-image:linear-gradient(90deg,rgba(255,255,255,0.96) 15%,rgba(255,255,255,0.82) 55%,rgba(255,255,255,0.35)),url(media/hero.jpg)">
+      <p class="eyebrow">Missile video compression, Sentaya vs H.264</p>
+      <h1 id="title">Same PSNR at <span>49% Less Bitrate.</span></h1>
+      <p><strong id="hero-saving"></strong> less bitrate on a 1920×1200 missile video clip.</p>
+      <p class="panel-hero-byline">By Sagiv Bar, CTO of Sentaya</p>
+      <div class="tags"><span>1 clip, 301 frames</span><span>1920 × 1200, RGB</span><span>PSNR matched within 0.01 dB</span></div>
     </div>
   </section>
 
   <section class="section wrap" id="comparison" aria-labelledby="comparison-title">
     <div class="heading">
-      <div><h2 id="comparison-title">Compression at matched PSNR</h2></div>
+      <div><h2 id="comparison-title">Compression at Matched PSNR</h2></div>
       <p>Both versions match within 0.01 dB of PSNR.</p>
     </div>
     <div class="panel comparison" tabindex="0" aria-label="Compression ratios at matched RGB PSNR">
@@ -176,7 +176,7 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
   </section>
 
   <section class="section wrap" id="watch" aria-labelledby="watch-title">
-    <div class="heading"><div><h2 id="watch-title">Watch both versions</h2></div><p>Switch between matched quality and matched bitrate.</p></div>
+    <div class="heading"><div><h2 id="watch-title">Watch Both Versions</h2></div><p>Switch between matched quality and matched bitrate.</p></div>
     <div class="panel video-panel">
       <div class="controls" role="group" aria-label="Video comparison mode">
         <button data-mode="quality" type="button" aria-pressed="true">Same PSNR</button>
@@ -188,7 +188,7 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
   </section>
 
   <section class="section wrap" id="detail-view" aria-labelledby="detail-view-title">
-    <div class="heading"><div><h2 id="detail-view-title">1:1 crops of the same region</h2></div><p>The same region from each version, at similar bitrate.</p></div>
+    <div class="heading"><div><h2 id="detail-view-title">1:1 Crops of the Same Region</h2></div><p>The same region from each version, at similar bitrate.</p></div>
     <div class="panel scene-panel">
       <div class="scene-content">
         <div class="media-labels" aria-hidden="true"><span>Original</span><span>Sentaya</span><span>H.264</span></div>

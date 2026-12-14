@@ -139,22 +139,22 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
 <link rel="stylesheet" href="../bench-theme.css">
 </head>
 <body id="top" class="sy-sntv">
-<a class="sy-skip" href="#bench-main">Skip to content</a><header class="sy-nav sy-nav--sub"><div class="sy-nav-in"><a class="sy-logo" href="../../index.html" aria-label="Sentaya AI home"><img src="../../assets/img/SentayaLogoDeckPos.png" alt="Sentaya AI" width="216" height="28"></a><nav class="sy-links" aria-label="Benchmarks"><a class="sy-home" href="../../index.html#benchmarks">All benchmarks</a><a href="../venice/index.html" aria-current="page">Drone, H.265</a><a href="../drone/index.html">Missile, H.264</a><a href="../image-lab/index.html">Satellite</a></nav><a class="sy-btn sy-btn--sm sy-nav-cta" href="../../index.html#evaluate"><span class="sy-hide-sm">Request evaluation</span><span class="sy-show-sm">Contact</span><svg class="sy-icon sy-icon--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></header>
+<a class="sy-skip" href="#bench-main">Skip to content</a><header class="sy-nav sy-nav--sub"><div class="sy-nav-in"><a class="sy-logo" href="../../index.html" aria-label="Sentaya AI home"><img src="../../assets/img/SentayaLogoDeckPos.png" alt="Sentaya AI" width="216" height="28"></a><nav class="sy-links" aria-label="Benchmarks"><a class="sy-home" href="../../index.html#benchmarks">All benchmarks</a><a href="../venice/index.html" aria-current="page">Drone</a><a href="../drone/index.html">Missile</a><a href="../image-lab/index.html">Satellite</a></nav><a class="sy-btn sy-btn--sm sy-nav-cta" href="../../index.html#evaluate"><span class="sy-hide-sm">Request evaluation</span><span class="sy-show-sm">Contact</span><svg class="sy-icon sy-icon--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></header>
 <main id="bench-main">
-<section class="hero" aria-labelledby="title">
-  <img class="hero-image" src="media/hero.jpg" alt="" width="1440" height="810" fetchpriority="high">
-  <div class="wrap">
-    <p class="eyebrow">Sentaya vs H.265</p>
-    <h1 id="title">Same PSNR at <span><span style="white-space:nowrap">48-58%</span> less bitrate.</span></h1>
-    <p class="hero-byline">By Sagiv Bar, CTO of Sentaya</p>
-    <p class="hero-copy">Three drone scenes, matched on RGB PSNR.</p>
-    <div class="hero-actions"><a class="cta" href="#comparison">Compare results</a><a class="secondary-link" href="#watch">Watch the video</a></div>
+<section class="panel-hero-sec wrap" aria-labelledby="title">
+  <p class="lab-date">Drone</p>
+  <div class="panel-hero" style="background-image:linear-gradient(90deg,rgba(255,255,255,0.96) 15%,rgba(255,255,255,0.82) 55%,rgba(255,255,255,0.35)),url(media/hero.jpg)">
+    <p class="eyebrow">Drone video compression, Sentaya vs H.265</p>
+    <h1 id="title">Same PSNR at <span><span style="white-space:nowrap">48-58%</span> Less Bitrate.</span></h1>
+    <p>Three drone scenes, matched on RGB PSNR.</p>
+    <p class="panel-hero-byline">By Sagiv Bar, CTO of Sentaya</p>
+    <div class="tags"><span>3 scenes</span><span>RGB video</span><span>PSNR matched within 0.01 dB</span></div>
   </div>
 </section>
 
 <section class="section wrap" id="comparison" aria-labelledby="comparison-title">
   <div class="heading">
-    <div><h2 id="comparison-title">Compression at matched PSNR</h2></div>
+    <div><h2 id="comparison-title">Compression at Matched PSNR</h2></div>
     <p>Each row matches PSNR within 0.01 dB.</p>
   </div>
   <div class="panel comparison" tabindex="0" aria-label="Compression ratios by scene">
@@ -171,7 +171,7 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
 </section>
 
 <section class="section wrap" id="watch" aria-labelledby="watch-title">
-  <div class="heading"><div><h2 id="watch-title">Watch both versions</h2></div><p>Switch between matched quality and matched bitrate.</p></div>
+  <div class="heading"><div><h2 id="watch-title">Watch Both Versions</h2></div><p>Switch between matched quality and matched bitrate.</p></div>
   <div class="panel video-panel">
     <div class="controls" role="group" aria-label="Video comparison mode">
       <button data-mode="quality" type="button" aria-pressed="true">Same PSNR</button>
@@ -186,7 +186,7 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
 </section>
 
 <section class="section wrap" id="scenes" aria-labelledby="scene-title">
-  <div class="heading"><div><h2 id="scene-title">1:1 crops of the same region</h2></div><p>The same region from each version, at similar bitrate.</p></div>
+  <div class="heading"><div><h2 id="scene-title">1:1 Crops of the Same Region</h2></div><p>The same region from each version, at similar bitrate.</p></div>
   <div class="panel scene-panel">
     <div class="controls" role="group" aria-label="Drone scene">
       <button data-scene="A_city" type="button" aria-pressed="true">City canals</button>
@@ -196,7 +196,7 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
     <div class="scene-content">
       <div class="media-labels" aria-hidden="true"><span>Original</span><span>Sentaya</span><span>H.265</span></div>
       <video id="scene-video" class="clip-video" controls muted loop playsinline preload="none" aria-label="Detail crops from the drone scene"></video>
-      <div class="still-title"><h3 id="still-title">City canals, Frame 48</h3><p>640 × 360 source pixels per crop</p></div>
+      <div class="still-title"><h3 id="still-title">City Canals, Frame 48</h3><p>640 × 360 source pixels per crop</p></div>
       <div class="stills">
         <figure><img id="still-original" width="640" height="360" alt="Original frame crop"><figcaption>Original</figcaption></figure>
         <figure><img id="still-rt" width="640" height="360" alt="Sentaya frame crop"><figcaption>Sentaya</figcaption></figure>
@@ -207,7 +207,7 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
 </section>
 
 <section class="section wrap" id="details" aria-labelledby="details-title">
-  <div class="heading"><div><h2 id="details-title">Bitrate vs quality</h2></div></div>
+  <div class="heading"><div><h2 id="details-title">Bitrate vs Quality</h2></div></div>
   <details class="panel details" id="chart-details">
     <summary>All curves and operating points</summary>
     <div class="filters"><label>Scene<select id="chart-scene"><option value="all">All three scenes</option><option value="A_city">City canals</option><option value="B_wake">Boat wake</option><option value="C_tower">Bell tower</option></select></label>
