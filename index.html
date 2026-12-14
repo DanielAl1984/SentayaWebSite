@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css?v=6">
 <link rel="stylesheet" href="assets/css/chrome.css?v=6">
-<link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="stylesheet" href="assets/css/site.css?v=9">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -64,9 +64,8 @@
     </div>
     <div class="container hero-in">
         <div class="hero-text">
-            <span class="sy-label sy-label--plain">AI compression for defense</span>
-            <h1 id="hero-title">Mission video on <em>half the bandwidth.</em></h1>
-            <p class="hero-lead">AI codecs for live video, still imagery and sensor data. Trained on your sensor in a few weeks, running on NVIDIA Jetson today.</p>
+            <h1 id="hero-title">AI compression for <em>mission video, imagery and sensor data.</em></h1>
+            <p class="hero-lead">About half the bitrate of H.265 in our drone tests. Each codec is trained on your sensor in a few weeks.</p>
             <div class="hero-actions">
                 <a class="sy-btn" href="#evaluate">Request evaluation</a>
                 <a class="sy-more" href="#benchmarks">See the results</a>
@@ -81,13 +80,7 @@
 <!-- Partners -->
 <div class="band band--partners">
     <div class="container">
-        <ul class="partners" aria-label="Partners">
-            <li class="partners-note">Paid pilot with</li>
-            <li><span class="wordmark" aria-label="IAI, Israel Aerospace Industries">IAI</span></li>
-            <li><img src="assets/img/AstraLogo.png" alt="ASTRA accelerator" width="879" height="630"></li>
-            <li><img src="assets/img/StarburstLogoWide.png" alt="Starburst Aerospace" width="1230" height="300"></li>
-            <li class="partners-note">Runs on <b>NVIDIA Jetson</b></li>
-        </ul>
+        <p class="partners-hw">Runs on <b>GPUs, NPUs, FPGAs and adaptable hardware</b></p>
     </div>
 </div>
 
@@ -279,19 +272,13 @@
             <li class="step is-final" data-reveal><span class="step-when">Step 3</span><h3>Testing</h3><p>We test it on your data against your acceptance criteria.</p></li>
         </ol>
         <div class="hw" data-reveal>
-            <div class="hw-col">
-                <h3><span class="hw-dot hw-dot--now" aria-hidden="true"></span>Supported today</h3>
-                <ul>
-                    <li><b>NVIDIA Jetson</b> modules on board the platform</li>
-                    <li><b>NVIDIA RTX</b> GPUs at the ground station</li>
-                </ul>
-            </div>
-            <div class="hw-col hw-col--plan">
-                <h3><span class="hw-dot" aria-hidden="true"></span>On the roadmap</h3>
-                <ul>
-                    <li><b>FPGA</b> deployment, planned and not yet available</li>
-                </ul>
-            </div>
+            <h3><span class="hw-dot hw-dot--now" aria-hidden="true"></span>Supported hardware</h3>
+            <ul>
+                <li><b>GPUs</b>, on board or at the ground station</li>
+                <li><b>NPUs</b> in edge AI modules</li>
+                <li><b>FPGAs</b> in the payload</li>
+                <li><b>Adaptable hardware</b> matched to your platform</li>
+            </ul>
         </div>
         <p class="note center">After the pilot: integration on your platform, qualification, then a license per platform.</p>
     </div>
@@ -313,7 +300,7 @@
             <div class="card" data-reveal>
                 <div class="card-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1.5"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/></svg></div>
                 <h3>Runs at the edge</h3>
-                <p>Running on NVIDIA Jetson and RTX GPUs today.</p>
+                <p>Runs on GPUs, NPUs, FPGAs and adaptable hardware.</p>
             </div>
             <div class="card" data-reveal>
                 <div class="card-mark"><img src="assets/img/AstraLogo.png" alt="" width="72" height="52" loading="lazy"></div>
@@ -377,7 +364,7 @@
                 <p>A pilot typically takes 2-3 weeks, depending on scope and data readiness. Technical details and demos are shared under NDA.</p>
                 <ul class="evaluate-points">
                     <li>Real sensor recordings, or simulated data when yours are restricted.</li>
-                    <li>A tested codec for NVIDIA Jetson or RTX GPUs at the end.</li>
+                    <li>A tested codec for your target hardware at the end.</li>
                     <li>Investors can use the same form to request the deck.</li>
                 </ul>
             </div>

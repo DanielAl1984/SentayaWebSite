@@ -107,16 +107,8 @@ main:focus { outline: none; }
 
 /* Partners */
 .band--partners { padding-block: var(--space-10); border-bottom: 1px solid var(--color-line-soft); }
-.partners {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-    gap: var(--space-8) var(--space-13);
-}
-.partners li { display: flex; align-items: center; color: var(--color-text-muted); }
-.partners .wordmark { font-family: var(--font-display); font-size: 40px; font-weight: 700; font-weight: var(--weight-medium); letter-spacing: 0.06em; line-height: 1; color: var(--color-text); }
-.partners img { height: 56px; width: auto; }
-.partners img[src*="StarburstLogoWide"] { height: 40px; }
-.partners-note { font-size: var(--text-base); color: var(--color-text); }
-.partners-note b { margin-left: var(--space-2); color: var(--color-text); }
+.partners-hw { text-align: center; font-size: var(--text-lg); color: var(--color-text-muted); text-wrap: balance; }
+.partners-hw b { color: var(--color-text); font-weight: 600; }
 
 /* ── Figures ────────────────────────────────────────────── */
 .figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-9); text-align: center; }
@@ -216,20 +208,17 @@ main:focus { outline: none; }
 .card-fig--plain b { font-size: var(--text-xl); color: var(--color-text); }
 #codecs .card-fig, #applications .card-fig { margin-top: var(--space-9); padding-top: var(--space-8); }
 
-/* ── Hardware: available now vs roadmap ─────────────────── */
-.hw {
-    display: grid; grid-template-columns: 3fr 2fr; margin-top: var(--space-6);
-    background: var(--color-surface);
-}
-.hw-col { padding: var(--space-9) var(--space-10); }
-.hw-col--plan { background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(0, 0, 0, 0.025) 10px 20px); border-left: var(--border); }
+/* Hardware */
+.hw { margin-top: var(--space-6); padding: var(--space-9) var(--space-10); background: var(--color-surface); }
 .hw h3 { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-sm); font-weight: var(--weight-medium); text-transform: none; color: var(--color-text); }
 .hw-dot { width: 10px; height: 10px; border: 2px solid var(--color-text-faint); transform: skewX(-20deg); }
 .hw-dot--now { border-color: var(--color-accent-ink); background: var(--color-accent); }
-.hw ul { margin-top: var(--space-4); display: grid; gap: var(--space-3); }
+.hw ul { margin-top: var(--space-5); display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3) var(--space-8); }
+@media (max-width: 960px) { .hw ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .hw ul { grid-template-columns: 1fr; } }
 .hw li { color: var(--color-text-muted); }
 .hw li b { color: var(--color-text); }
-@media (max-width: 760px) { .hw-col--plan { border-left: 0; border-top: var(--border); } .hw-col { padding: var(--space-8); } }
+@media (max-width: 760px) { .hw { padding: var(--space-8); } }
 
 /* ── Application cards: one photo treatment for all three ── */
 .card--media { padding: 0; }
@@ -317,15 +306,10 @@ main:focus { outline: none; }
     .tiles, .steps, .cards--3 { grid-template-columns: 1fr; }
     .head { margin-bottom: var(--space-10); }
     .hero { min-height: max(520px, calc(100svh - var(--nav-h))); padding-block: var(--space-13) var(--space-15); }
-    .hw { grid-template-columns: 1fr; }
     .explain { grid-template-columns: 1fr; gap: var(--space-4); }
-    .partners img { height: 44px; }
-    .partners img[src*="StarburstLogoWide"] { height: 32px; }
-    .partners .wordmark { font-size: 32px; }
     .eval-form { grid-template-columns: 1fr; padding: var(--space-9); }
     .media-frame { border-radius: var(--radius); }
     .hero-toggle { right: var(--space-6); bottom: var(--space-6); }
-    .partners { gap: var(--space-6) var(--space-10); }
     .card, .tile, .step { padding: var(--space-9); }
     .card--link, .card--media { padding: 0; }
     .card-body { padding: var(--space-9); }
