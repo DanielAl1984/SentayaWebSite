@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sentaya AI at 1:50 compression on fast-moving 320×180 grayscale video: about 1,120 bytes per frame, 27 kbit/s at 3 FPS, 38.2-43.5 dB PSNR.">
+<title>Low bandwidth: Sentaya at 1:50 on 320×180 grayscale | Sentaya AI</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#13243a; --muted:#51637a; --paper:#f5f7fa; --white:#fff;
+  --navy:#0b182a; --line:#dce4ec; --teal:#006b60; --lime:#baffae;
+  --shade:#e8f8ee; --blue:#4e6383; --radius:18px;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --pulse:0 16px 44px #152b4210;
+}
+* { box-sizing:border-box }
+html { scroll-behavior:smooth }
+body { margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+h1,h2,h3,p,figure { margin:0 }
+button { font:inherit;cursor:pointer }
+a { color:inherit }
+a:focus-visible,button:focus-visible,summary:focus-visible,canvas:focus-visible { outline:3px solid #00a78e;outline-offset:4px }
+[hidden] { display:none!important }
+.wrap { width:min(1120px,calc(100% - 64px));margin:auto }
+.site-header { color:#eaf0f8;background:var(--navy);border-bottom:1px solid #ffffff24 }
+.nav { min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px }
+.brand { display:flex;align-items:center;gap:9px;font-size:16px;letter-spacing:-.025em;font-weight:750;text-decoration:none;white-space:nowrap }
+.brand-mark { width:16px;height:16px;border:2px solid var(--lime);border-radius:5px;transform:rotate(45deg);display:inline-grid;place-items:center;margin-inline:2px }
+.brand-mark::after { content:"";width:5px;height:5px;border-radius:1px;background:var(--lime) }
+nav { display:flex;gap:25px;align-items:center;font-size:13px;font-weight:600 }
+nav a { text-decoration:none;color:#d5e2ed }
+nav a:hover { color:var(--lime) }
+.hero { isolation:isolate;position:relative;overflow:hidden;background:var(--navy);color:var(--white) }
+.hero-image { position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50% }
+.hero::after { content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b182afb 5%,#0b182ae9 34%,#0b182a4e 72%),linear-gradient(0deg,#0b182ad9,transparent 59%) }
+.hero .wrap { padding-block:clamp(44px,6.5vw,84px) 43px }
+.eyebrow { color:var(--teal);font:700 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase }
+.hero .eyebrow { color:var(--lime) }
+h1 { font-size:clamp(50px,7.2vw,99px);line-height:.95;letter-spacing:-.074em;font-weight:760;margin:12px 0 18px }
+h1 span { color:var(--lime) }
+.hero-byline { color:#e1eaf4;font-size:13px;font-weight:650;margin-bottom:10px }
+.hero-copy { color:#e8eff6;font-size:clamp(15px,1.8vw,20px);max-width:47ch }
+.hero-actions { display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:23px }
+.cta { display:inline-flex;align-items:center;gap:12px;padding:10px 15px;text-decoration:none;border-radius:8px;background:var(--lime);color:#10283b;font-size:14px;font-weight:750 }
+.cta:hover { background:#d6ffce }
+.secondary-link { color:#fff;font-size:14px;text-decoration:none;font-weight:650;border-bottom:1px solid #dbe9f08a }
+.section { padding-block:clamp(32px,5.1vw,63px);scroll-margin-top:20px }
+.section + .section { border-top:1px solid var(--line) }
+.heading { display:flex;justify-content:space-between;gap:10px 24px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px }
+h2 { font-size:clamp(30px,4.7vw,53px);line-height:1.02;letter-spacing:-.057em;font-weight:750;margin-top:5px }
+.heading p:last-child:not(.eyebrow) { max-width:45ch;color:var(--muted);font-size:14px }
+.panel { border:1px solid var(--line);border-radius:var(--radius);background:var(--white);box-shadow:var(--pulse) }
+.comparison { overflow-x:auto }
+table { width:100%;border-collapse:separate;border-spacing:0;text-align:left;font-variant-numeric:tabular-nums }
+th,td { padding:13px 17px;border-bottom:1px solid var(--line);vertical-align:middle }
+thead th { background:#f8fafc;color:var(--muted);font-size:12px;line-height:1.3;font-weight:750 }
+tbody th { font-size:14px;font-weight:750 }
+.comparison table th:first-child { padding-left:23px }
+.comparison table th:last-child,.comparison table td:last-child { padding-right:23px }
+.comparison tbody tr:last-child>* { border-bottom:0 }
+.comparison tr:hover td,.comparison tr:hover th { background-color:#f9fbfd }
+.comparison td.sntv, .comparison th.sntv { background:var(--shade) }
+.comparison tr:hover .sntv { background:#def4e9 }
+.scene-title { display:flex;align-items:center;gap:10px;white-space:nowrap }
+.scene-title img { display:block;width:52px;height:36px;object-fit:cover;border-radius:5px }
+.metric-main { display:block;font-size:clamp(17px,2.2vw,27px);font-weight:770;line-height:1.07;letter-spacing:-.045em;white-space:nowrap }
+.metric-sub { display:block;color:var(--muted);font-size:11px;line-height:1.25;margin-top:4px;white-space:nowrap }
+.sntv .metric-main { color:var(--teal) }
+.psnr { white-space:nowrap;font:650 12px/1.3 var(--mono) }
+.saving { display:inline-block;color:var(--teal);background:var(--shade);font-size:14px;font-weight:800;border-radius:6px;padding:4px 7px;white-space:nowrap }
+.footnote { font-size:12px;color:var(--muted);margin:10px 1px 0 }
+.video-panel { background:#101e31;color:#eaf1f9;border-color:#233952;overflow:hidden }
+.controls { display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:11px 13px }
+.controls button,.filters select { min-height:39px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);padding:7px 13px;font-size:13px;font-weight:675 }
+.controls button:hover { border-color:#7e98af }
+.controls button[aria-pressed=true] { background:var(--navy);border-color:var(--navy);color:#fff }
+.video-panel .controls button { background:#1a304a;color:#e4edf6;border-color:#37516d }
+.video-panel .controls button[aria-pressed=true] { background:var(--lime);color:#163148;border-color:var(--lime) }
+.video-stack { padding:0 12px 12px }
+video { width:100%;display:block;background:#080f19;aspect-ratio:16/9;border-radius:9px }
+.clip-video { aspect-ratio:16/3 }
+.video-caption { padding:0 13px 14px;color:#c7d6e6;font-size:12px }
+.scene-panel .controls { border-bottom:1px solid var(--line) }
+.scene-content { padding:13px }
+.media-labels { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 6px 5px;font-size:12px;font-weight:750;text-align:center }
+.media-labels span:nth-child(2) { color:var(--teal) }
+.still-title { display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin:16px 1px 8px }
+.still-title h3 { font-size:17px;letter-spacing:-.025em }
+.still-title p { color:var(--muted);font-size:12px }
+.stills { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px }
+.stills img { display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px }
+.stills figcaption { margin-top:4px;color:var(--muted);font-size:12px;font-weight:650 }
+.details { padding:12px 15px }
+.details summary { cursor:pointer;font-weight:750;font-size:15px }
+.filters { display:flex;gap:9px 14px;flex-wrap:wrap;margin:14px 0 4px }
+.filters label { display:grid;gap:4px;font-size:11px;color:var(--muted);font-weight:700 }
+.filters select { min-width:122px;font:inherit }
+.chart-legend { display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 1px 1px;font-size:12px;color:var(--muted) }
+.chart-legend span::before { content:"";display:inline-block;width:16px;height:3px;margin-right:6px;vertical-align:middle;background:var(--teal);border-radius:2px }
+.chart-legend span:nth-child(2)::before { background:var(--blue) }
+.chart-canvas { width:100%;height:315px;display:block }
+.chart-summary { margin:7px 0 11px;font-size:13px;color:var(--muted) }
+.detail-table { overflow-x:auto }
+.detail-table th,.detail-table td { padding:6px 9px;font-size:12px;white-space:nowrap }
+footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--line);font-size:12px }
+@media(max-width:700px) {
+  .wrap { width:calc(100% - 32px) }
+  nav { gap:12px }
+  nav a:nth-last-child(1) { display:none }
+  .hero::after { background:linear-gradient(90deg,#0b182aec,#0b182aad 56%,#0b182a49),linear-gradient(0deg,#0b182ad9,transparent 60%) }
+  .comparison table { min-width:535px }
+  th,td { padding:10px }
+  .comparison table th:first-child { padding-left:10px }
+  .comparison table th:last-child,.comparison table td:last-child { padding-right:10px }
+  .scene-title img { display:none }
+}
+@media(max-width:520px) {
+  .comparison table { min-width:0 }
+  .comparison thead { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%) }
+  .comparison tbody { display:block }
+  .comparison tr { display:grid;grid-template-columns:1fr 1fr }
+  .comparison tbody tr>* { display:block;border:0;padding:9px 12px }
+  .comparison td[data-label]::before { content:attr(data-label);display:block;color:var(--muted);font-size:11px;font-weight:750;margin-bottom:4px }
+  .comparison td:last-child { grid-column:1/-1;padding-bottom:12px }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+.chart-panel { padding:14px 16px 13px }
+.chart-panel svg { display:block;width:100%;height:clamp(280px,42vw,365px);overflow:visible }
+.chart-scale { margin:0 0 0 auto }
+.chart-cap { color:var(--teal);font-weight:750 }
+.chart-summary { margin:0 1px;font-variant-numeric:tabular-nums }
+.watch-video { aspect-ratio:16/10 }
+.clip-summaries { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;text-align:center }
+.clip-summaries span { color:var(--muted);font-size:12px }
+.compact-table { display:block;margin-top:10px }
+.compact-table th { min-width:90px }
+.detail-table .sntv { color:var(--teal);font-weight:750 }
+@media(max-width:520px) { .chart-panel { padding-inline:9px } .chart-scale { margin-left:0 } }
+.watch-video { aspect-ratio:1920/688 }
+.scene-grid { display:grid;gap:22px }
+.scene-row h3 { font-size:17px;letter-spacing:-.025em;margin:0 1px 8px }
+.scene-row h3 small { color:var(--muted);font-size:12px;font-weight:500;letter-spacing:0;margin-left:8px }
+.stills--2 { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.stills--2 img { height:auto;aspect-ratio:16/9 }
+.comparison tfoot th,.comparison tfoot td { border-top:1px solid var(--line);border-bottom:0;font-weight:750 }
+@media(max-width:520px) { .stills--2 { grid-template-columns:1fr } }
+</style>
+<link rel="icon" type="image/png" href="../../favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/chrome.css">
+<link rel="stylesheet" href="../bench-theme.css">
+</head>
+<body id="top" class="sy-sntv">
+<a class="sy-skip" href="#bench-main">Skip to content</a><header class="sy-nav sy-nav--sub"><div class="sy-nav-in"><a class="sy-logo" href="../../index.html" aria-label="Sentaya AI home"><img src="../../assets/img/SentayaLogoDeckPos.png" alt="Sentaya AI" width="216" height="28"></a><nav class="sy-links" aria-label="Benchmarks"><a class="sy-home" href="../../index.html#benchmarks">All benchmarks</a><a href="../venice/index.html">Drone</a><a href="../drone/index.html">Missile</a><a href="../image-lab/index.html">Satellite</a><a href="../low-bandwidth/index.html" aria-current="page">Low bandwidth</a></nav><a class="sy-btn sy-btn--sm sy-nav-cta" href="../../index.html#evaluate"><span class="sy-hide-sm">Request evaluation</span><span class="sy-show-sm">Contact</span><svg class="sy-icon sy-icon--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></header>
+<main id="bench-main">
+  <section class="panel-hero-sec wrap" aria-labelledby="title">
+    <p class="lab-date">Low bandwidth</p>
+    <div class="panel-hero" style="background-image:linear-gradient(90deg,rgba(255,255,255,0.96) 15%,rgba(255,255,255,0.82) 55%,rgba(255,255,255,0.35)),url(media/hero.jpg)">
+      <p class="eyebrow">Grayscale video compression, 320×180 at 3 FPS</p>
+      <h1 id="title">1:50 Compression at <span>27 kbit/s.</span></h1>
+      <p>Four fast-moving scenes. Every frame is coded on its own in about 1,120 bytes.</p>
+      <div class="tags"><span>4 scenes, 128 frames</span><span>320 × 180, grayscale</span><span>3 FPS, every frame an I-frame</span></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="results" aria-labelledby="results-title">
+    <div class="heading">
+      <div><h2 id="results-title">Results per Scene</h2></div>
+      <p>Standard codecs cannot reach this quality at this size on fast-moving footage.</p>
+    </div>
+    <div class="panel comparison" tabindex="0" aria-label="Sentaya results per scene at 1:50">
+      <table>
+        <thead><tr><th scope="col">Scene</th><th scope="col">Size per frame</th><th scope="col" class="sntv">Sentaya<br>Compression</th><th scope="col">Bitrate<br>at 3 FPS</th><th scope="col">PSNR</th><th scope="col">PSNR,<br>bright areas</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Highway</th><td data-label="Size per frame">1,125 bytes</td><td class="sntv" data-label="Compression"><span class="metric-main">1:51</span></td><td data-label="Bitrate at 3 FPS">27.0 kbit/s</td><td class="psnr" data-label="PSNR">39.9 dB</td><td class="psnr" data-label="PSNR, bright areas">39.7 dB</td></tr>
+          <tr><th scope="row">Into the sun</th><td data-label="Size per frame">1,109 bytes</td><td class="sntv" data-label="Compression"><span class="metric-main">1:52</span></td><td data-label="Bitrate at 3 FPS">26.6 kbit/s</td><td class="psnr" data-label="PSNR">42.4 dB</td><td class="psnr" data-label="PSNR, bright areas">42.2 dB</td></tr>
+          <tr><th scope="row">Overpass</th><td data-label="Size per frame">1,136 bytes</td><td class="sntv" data-label="Compression"><span class="metric-main">1:51</span></td><td data-label="Bitrate at 3 FPS">27.3 kbit/s</td><td class="psnr" data-label="PSNR">43.5 dB</td><td class="psnr" data-label="PSNR, bright areas">43.1 dB</td></tr>
+          <tr><th scope="row">City aerial</th><td data-label="Size per frame">1,117 bytes</td><td class="sntv" data-label="Compression"><span class="metric-main">1:52</span></td><td data-label="Bitrate at 3 FPS">26.8 kbit/s</td><td class="psnr" data-label="PSNR">38.2 dB</td><td class="psnr" data-label="PSNR, bright areas">38.3 dB</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">All scenes</th><td data-label="Size per frame">1,122 bytes</td><td class="sntv" data-label="Compression"><span class="metric-main">1:51</span></td><td data-label="Bitrate at 3 FPS">26.9 kbit/s</td><td class="psnr" data-label="PSNR">41.0 dB</td><td class="psnr" data-label="PSNR, bright areas">40.8 dB</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="footnote">Baseline: uncompressed 8-bit grayscale, 57,600 bytes per frame. Values are scene averages. Bitrate is bytes per frame × 8 × 3 frames per second.</p>
+  </section>
+
+  <section class="section wrap" id="watch" aria-labelledby="watch-title">
+    <div class="heading"><div><h2 id="watch-title">Watch Both Versions</h2></div><p>Original on the left, Sentaya on the right, shown at 3× zoom.</p></div>
+    <div class="panel video-panel">
+      <div class="video-stack" style="padding-top:12px"><video class="watch-video" src="media/comparison.mp4" controls loop muted playsinline preload="metadata" aria-label="Original and Sentaya side by side, four scenes"></video></div>
+      <p class="video-caption">All 128 frames at 3 FPS. Each frame shows its scene's size per frame and PSNR.</p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="frames" aria-labelledby="frames-title">
+    <div class="heading"><div><h2 id="frames-title">Original and Sentaya, Scene by Scene</h2></div><p>Frame 17 of each scene at 3× zoom, taken from the comparison video.</p></div>
+    <div class="panel scene-panel">
+      <div class="scene-content scene-grid">
+        <div class="scene-row">
+          <h3>Scene 1: Highway<small>1,125 bytes per frame, 39.9 dB</small></h3>
+          <div class="stills stills--2">
+            <figure><img loading="lazy" src="media/scene1_original.png" width="960" height="540" alt="Scene 1, highway, original frame"><figcaption>Original</figcaption></figure>
+            <figure><img loading="lazy" src="media/scene1_sentaya.png" width="960" height="540" alt="Scene 1, highway, Sentaya frame at 1:51"><figcaption>Sentaya, 1:51</figcaption></figure>
+          </div>
+        </div>
+        <div class="scene-row">
+          <h3>Scene 2: Into the sun<small>1,109 bytes per frame, 42.4 dB</small></h3>
+          <div class="stills stills--2">
+            <figure><img loading="lazy" src="media/scene2_original.png" width="960" height="540" alt="Scene 2, into the sun, original frame"><figcaption>Original</figcaption></figure>
+            <figure><img loading="lazy" src="media/scene2_sentaya.png" width="960" height="540" alt="Scene 2, into the sun, Sentaya frame at 1:52"><figcaption>Sentaya, 1:52</figcaption></figure>
+          </div>
+        </div>
+        <div class="scene-row">
+          <h3>Scene 3: Overpass<small>1,136 bytes per frame, 43.5 dB</small></h3>
+          <div class="stills stills--2">
+            <figure><img loading="lazy" src="media/scene3_original.png" width="960" height="540" alt="Scene 3, overpass, original frame"><figcaption>Original</figcaption></figure>
+            <figure><img loading="lazy" src="media/scene3_sentaya.png" width="960" height="540" alt="Scene 3, overpass, Sentaya frame at 1:51"><figcaption>Sentaya, 1:51</figcaption></figure>
+          </div>
+        </div>
+        <div class="scene-row">
+          <h3>Scene 4: City aerial<small>1,117 bytes per frame, 38.2 dB</small></h3>
+          <div class="stills stills--2">
+            <figure><img loading="lazy" src="media/scene4_original.png" width="960" height="540" alt="Scene 4, city aerial, original frame"><figcaption>Original</figcaption></figure>
+            <figure><img loading="lazy" src="media/scene4_sentaya.png" width="960" height="540" alt="Scene 4, city aerial, Sentaya frame at 1:52"><figcaption>Sentaya, 1:52</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer><div class="wrap">Sentaya AI, low-bandwidth demonstration, 320×180 grayscale, 3 FPS, 128 frames. Source footage: public dataset.</div></footer>
+<script src="../../assets/js/bench.js" defer></script>
+</body>
+</html>
