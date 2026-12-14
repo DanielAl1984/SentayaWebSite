@@ -145,7 +145,7 @@ button, select, input, .cta, .secondary-link, .saving, .pill, .tags span { borde
     transition: var(--transition-colors);
 }
 .sy-sntv .controls button:hover { border-color: var(--color-text) !important; }
-.sy-sntv .mode-label { margin: 0; padding: 6px var(--space-6); background: var(--color-text); color: var(--color-bg); font-family: var(--font-sans); font-size: var(--text-sm); clip-path: polygon(var(--cut-sm) 0, 100% 0, 100% calc(100% - var(--cut-sm)), calc(100% - var(--cut-sm)) 100%, 0 100%, 0 var(--cut-sm)); }
+.sy-sntv .mode-label { margin: 0; padding: 6px var(--space-6); background: var(--color-accent-tint); color: var(--color-accent-ink); font-family: var(--font-sans); font-size: var(--text-sm); clip-path: polygon(var(--cut-sm) 0, 100% 0, 100% calc(100% - var(--cut-sm)), calc(100% - var(--cut-sm)) 100%, 0 100%, 0 var(--cut-sm)); }
 .sy-sntv .mode-label b { font-weight: 600; }
 .sy-sntv .controls button[aria-pressed=true] {
     background: var(--color-text) !important; border-color: var(--color-text) !important; color: var(--color-bg) !important;
