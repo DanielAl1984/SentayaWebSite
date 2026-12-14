@@ -39,7 +39,6 @@ nav a:hover { color:var(--lime) }
 .hero .eyebrow { color:var(--lime) }
 h1 { font-size:clamp(50px,7.2vw,99px);line-height:.95;letter-spacing:-.074em;font-weight:760;margin:12px 0 18px }
 h1 span { color:var(--lime) }
-.hero-byline { color:#e1eaf4;font-size:13px;font-weight:650;margin-bottom:10px }
 .hero-copy { color:#e8eff6;font-size:clamp(15px,1.8vw,20px);max-width:47ch }
 .hero-actions { display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:23px }
 .cta { display:inline-flex;align-items:center;gap:12px;padding:10px 15px;text-decoration:none;border-radius:8px;background:var(--lime);color:#10283b;font-size:14px;font-weight:750 }
@@ -152,11 +151,11 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
 <main id="bench-main">
   <section class="panel-hero-sec wrap" aria-labelledby="title">
     <p class="lab-date">Missile</p>
-    <div class="panel-hero" style="background-image:linear-gradient(90deg,rgba(255,255,255,0.96) 15%,rgba(255,255,255,0.82) 55%,rgba(255,255,255,0.35)),url(media/hero.jpg)">
+    <div class="panel-hero">
+        <div class="panel-hero-bg" style="background-image:linear-gradient(90deg,rgba(255,255,255,0.96) 15%,rgba(255,255,255,0.82) 55%,rgba(255,255,255,0.35)),url(media/hero.jpg)" aria-hidden="true"></div>
       <p class="eyebrow">Missile video compression, Sentaya vs H.264</p>
       <h1 id="title">Same PSNR at <span>49% Less Bitrate.</span></h1>
       <p><strong id="hero-saving"></strong> less bitrate on a 1920×1200 missile video clip.</p>
-      <p class="panel-hero-byline">By Sagiv Bar, CTO of Sentaya</p>
       <div class="tags"><span>1 clip, 301 frames</span><span>1920 × 1200, RGB</span><span>PSNR matched within 0.01 dB</span></div>
     </div>
   </section>
@@ -176,12 +175,9 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
   </section>
 
   <section class="section wrap" id="watch" aria-labelledby="watch-title">
-    <div class="heading"><div><h2 id="watch-title">Watch Both Versions</h2></div><p>Switch between matched quality and matched bitrate.</p></div>
+    <div class="heading"><div><h2 id="watch-title">Watch Both Versions</h2></div><p>Original, Sentaya and H.264 at the same PSNR.</p></div>
     <div class="panel video-panel">
-      <div class="controls" role="group" aria-label="Video comparison mode">
-        <button data-mode="quality" type="button" aria-pressed="true">Same PSNR</button>
-        <button data-mode="bitrate" type="button" aria-pressed="false">Similar bitrate</button>
-      </div>
+      <div class="controls"><p class="mode-label">Same PSNR: <b>2× compression</b> vs H.264</p></div>
       <div class="video-stack"><video class="watch-video" id="comparison-video" controls loop muted playsinline preload="metadata" aria-label="Full-frame benchmark comparison"></video></div>
       <p class="video-caption" id="video-caption" aria-live="polite"></p>
     </div>
@@ -226,21 +222,9 @@ element("comparison-row").innerHTML = '<tr><th scope="row">Missile clip</th>' +
   '<td data-label="H.264">' + rateCell(matchedQuality) + '</td>' +
   '<td data-label="Bitrate saved"><span class="saving">' + demoSaving + '%</span></td></tr>';
 
-function showComparison(mode) {
-  const quality = mode === "quality";
-  const video = element("comparison-video");
-  video.src = mediaUrl(quality ? "grid_psnr" : "grid_bitrate");
-  element("video-caption").textContent = "Top left: original. Top right: Sentaya. Bottom left: H.264. Bottom right: 1:1 detail. " +
-    (quality ? fmt(matchedReference.psnr) + " / " + fmt(matchedQuality.psnr) + " dB at matched quality." :
-      fmt(matchedReference.mbps) + " / " + fmt(matchedBitrate.mbps) + " Mbps at similar bitrate.");
-  for (const button of document.querySelectorAll("[data-mode]")) {
-    button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
-  }
-}
-for (const button of document.querySelectorAll("[data-mode]")) {
-  button.addEventListener("click", () => showComparison(button.dataset.mode));
-}
-showComparison("quality");
+element("comparison-video").src = mediaUrl("grid_psnr");
+element("video-caption").textContent = "Top left: original. Top right: Sentaya. Bottom left: H.264. Bottom right: 1:1 detail. " +
+  fmt(matchedReference.psnr) + " / " + fmt(matchedQuality.psnr) + " dB at matched quality.";
 element("crop-video").src = mediaUrl("side_x264");
 element("clip-summaries").innerHTML = '<span>Original crop</span>' +
   [matchedReference, matchedBitrate].map(point => '<span>' + fmt(point.mbps) + ' Mbps, ' + fmt(point.psnr) + ' dB</span>').join("");

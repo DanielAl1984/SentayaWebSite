@@ -105,7 +105,6 @@ button, select, input, .cta, .secondary-link, .saving, .pill, .tags span { borde
 }
 .sy-sntv .hero .wrap { margin: 0 auto; padding-block: clamp(var(--space-13), 8vw, var(--space-15)) var(--space-13); max-width: 920px; }
 .sy-sntv h1 { font-size: var(--text-display) !important; margin: var(--space-6) auto var(--space-9); color: var(--color-text); max-width: 16ch; text-wrap: balance; }
-.sy-sntv .hero-byline { color: var(--color-text-muted); font-family: var(--font-sans); font-size: var(--text-sm); font-weight: var(--weight-regular); }
 .sy-sntv .hero-copy { margin: var(--space-3) auto 0; color: var(--color-text-muted); font-family: var(--font-sans); font-size: var(--text-lg); line-height: 1.38; max-width: 40ch; }
 .sy-sntv .hero-copy strong { color: var(--color-text); font-weight: var(--weight-medium); }
 .sy-sntv .hero-actions { justify-content: center; gap: var(--space-6) var(--space-10); margin-top: var(--space-10); }
@@ -146,6 +145,8 @@ button, select, input, .cta, .secondary-link, .saving, .pill, .tags span { borde
     transition: var(--transition-colors);
 }
 .sy-sntv .controls button:hover { border-color: var(--color-text) !important; }
+.sy-sntv .mode-label { margin: 0; padding: 6px var(--space-6); background: var(--color-text); color: var(--color-bg); font-family: var(--font-sans); font-size: var(--text-sm); clip-path: polygon(var(--cut-sm) 0, 100% 0, 100% calc(100% - var(--cut-sm)), calc(100% - var(--cut-sm)) 100%, 0 100%, 0 var(--cut-sm)); }
+.sy-sntv .mode-label b { font-weight: 600; }
 .sy-sntv .controls button[aria-pressed=true] {
     background: var(--color-text) !important; border-color: var(--color-text) !important; color: var(--color-bg) !important;
 }
@@ -261,14 +262,18 @@ button:focus-visible, select:focus-visible, .cta:focus-visible { outline-offset:
 .sy-sntv .panel-hero-sec .lab-date { margin: var(--space-10) 0 var(--space-9); font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-text-muted); line-height: 20px; }
 .panel-hero {
     position: relative; isolation: isolate; overflow: hidden;
-    background-color: var(--color-bg-alt); background-position: center; background-size: cover; background-repeat: no-repeat; color: var(--color-text); text-align: left;
+    background: var(--color-bg-alt); color: var(--color-text); text-align: left;
     padding: clamp(var(--space-10), 5vw, var(--space-13));
-    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
 }
+/* Cut corners drawn as page-coloured triangles: clip-path left a grey seam on fractional-pixel edges */
+.panel-hero::before, .panel-hero::after { content: ""; position: absolute; z-index: 1; width: var(--cut); height: var(--cut); pointer-events: none; }
+.panel-hero::before { top: 0; left: 0; background: linear-gradient(135deg, var(--color-bg) 50%, transparent 50%); }
+.panel-hero::after { right: 0; bottom: 0; background: linear-gradient(315deg, var(--color-bg) 50%, transparent 50%); }
 .sy-sntv .panel-hero h1 { font-size: clamp(40px, 5vw, 72px) !important; margin: var(--space-6) 0 var(--space-9); max-width: 16ch; color: var(--color-text); text-wrap: balance; }
 .panel-hero p { margin: 0; max-width: 650px; color: var(--color-text-muted); font-family: var(--font-sans); font-size: var(--text-lg); line-height: 1.38; }
 .panel-hero p strong { color: var(--color-text); font-weight: var(--weight-medium); }
-.panel-hero .panel-hero-byline { margin-top: var(--space-3); font-size: var(--text-sm); }
 .panel-hero .tags { display: flex; gap: 9px; flex-wrap: wrap; margin-top: var(--space-9); }
 .panel-hero .tags span { border: var(--space-1) solid var(--color-line); background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); font-size: var(--text-xs); padding: 5px var(--space-4); }
+/* The photo overhangs the box by 2px: at fractional box heights its edge row otherwise shows as a grey seam */
+.panel-hero-bg { position: absolute; inset: -2px; z-index: -1; background-position: center; background-size: cover; background-repeat: no-repeat; }
 @media (max-width: 800px) { .panel-hero { padding: 32px 24px; } }

@@ -39,7 +39,6 @@ nav a:hover { color:var(--lime) }
 .hero .eyebrow { color:var(--lime) }
 h1 { font-size:clamp(50px,7.2vw,99px);line-height:.95;letter-spacing:-.074em;font-weight:760;margin:12px 0 18px }
 h1 span { color:var(--lime) }
-.hero-byline { color:#e1eaf4;font-size:13px;font-weight:650;margin-bottom:10px }
 .hero-copy { color:#e8eff6;font-size:clamp(15px,1.8vw,20px);max-width:47ch }
 .hero-actions { display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:23px }
 .cta { display:inline-flex;align-items:center;gap:12px;padding:10px 15px;text-decoration:none;border-radius:8px;background:var(--lime);color:#10283b;font-size:14px;font-weight:750 }
@@ -160,7 +159,8 @@ footer { padding-block:21px 34px;color:var(--muted);border-top:1px solid var(--l
 <main id="bench-main">
   <section class="panel-hero-sec wrap" aria-labelledby="title">
     <p class="lab-date">Low bandwidth</p>
-    <div class="panel-hero" style="background-image:linear-gradient(90deg,rgba(255,255,255,0.96) 15%,rgba(255,255,255,0.82) 55%,rgba(255,255,255,0.35)),url(media/hero.jpg)">
+    <div class="panel-hero">
+        <div class="panel-hero-bg" style="background-image:linear-gradient(90deg,rgba(255,255,255,0.96) 15%,rgba(255,255,255,0.82) 55%,rgba(255,255,255,0.35)),url(media/hero.jpg)" aria-hidden="true"></div>
       <p class="eyebrow">Grayscale video compression, 320×180 at 3 FPS</p>
       <h1 id="title">1:50 Compression at <span>27 kbit/s.</span></h1>
       <p>Four fast-moving scenes. Every frame is coded on its own in about 1,120 bytes.</p>
