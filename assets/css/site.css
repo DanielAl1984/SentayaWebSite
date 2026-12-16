@@ -366,3 +366,14 @@ main:focus { outline: none; }
 .card-fig b, .card-num, .gap { white-space: nowrap; }
 .band:not(.band--alt) .person { background: var(--color-surface-alt); }
 .band--alt .eval-form { background: var(--color-surface); }
+
+/* ── Applications: one row of six systems, a word each ──── */
+.systems { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4); }
+.system { display: flex; flex-direction: column; gap: var(--space-4); }
+.system img {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.system span { text-align: center; font-size: var(--text-base); font-weight: var(--weight-medium); color: var(--color-text); }
+@media (max-width: 900px) { .systems { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-8); } }
+#applications .head { max-width: 1100px; }

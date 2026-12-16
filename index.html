@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css?v=6">
 <link rel="stylesheet" href="assets/css/chrome.css?v=6">
-<link rel="stylesheet" href="assets/css/site.css?v=11">
+<link rel="stylesheet" href="assets/css/site.css?v=15">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -116,35 +116,16 @@
 <section class="band" id="applications" aria-labelledby="apps-title">
     <div class="container">
         <div class="head" data-reveal>
-            <h2 id="apps-title">Built for Interceptors, Satellites and Drones.</h2>
+            <h2 id="apps-title">Built for Every System That Sends <em>Video, Imagery and Sensor Data</em>.</h2>
         </div>
-        <div class="cards cards--3">
-            <article class="card card--media" data-reveal>
-                <img src="assets/img/apps/interceptors.jpg" alt="An interceptor missile launching from a mobile launcher" loading="lazy" width="1200" height="800">
-                <div class="card-body">
-                    <h3>Interceptors</h3>
-                    <p>Seeker video reaches the ground over the telemetry link the interceptor already has.</p>
-                    <div class="card-fig"><b>49%</b><span>less bitrate than H.264 at 38.2 dB PSNR, on one 1920×1200 missile clip</span></div>
-                </div>
-            </article>
-            <article class="card card--media" data-reveal>
-                <img src="assets/img/apps/satellites.jpg" alt="A spacecraft in orbit above Earth" loading="lazy" width="1200" height="800">
-                <div class="card-body">
-                    <h3>Satellites</h3>
-                    <p>More imagery through every ground-station pass.</p>
-                    <div class="card-fig"><b>5.4-8.0×</b><span>smaller than packed 12-bit raw, on four satellite tiles at 43.9-49.2 dB PSNR</span></div>
-                </div>
-            </article>
-            <article class="card card--media" data-reveal>
-                <img src="assets/img/apps/drones.jpg" alt="A soldier holding a small FPV drone" loading="lazy" width="1200" height="800">
-                <div class="card-body">
-                    <h3>Drones</h3>
-                    <p>Video keeps flowing as the link weakens.</p>
-                    <div class="card-fig"><b>48-58%</b><span>less bitrate than H.265 at the same PSNR, on three drone scenes</span></div>
-                </div>
-            </article>
-        </div>
-        <p class="note center">Also for ground robots, unmanned boats and security cameras.</p>
+        <ul class="systems">
+            <li class="system" data-reveal><img src="assets/img/apps/sys-interceptor.jpg" alt="An interceptor missile launching from a mobile launcher" loading="lazy" width="800" height="600"><span>Interceptors</span></li>
+            <li class="system" data-reveal><img src="assets/img/apps/sys-satellite.jpg?v=3" alt="A navigation satellite in orbit above Earth" loading="lazy" width="800" height="600"><span>Satellites</span></li>
+            <li class="system" data-reveal><img src="assets/img/apps/sys-drone.jpg?v=2" alt="A quadcopter drone flying in the sky" loading="lazy" width="800" height="600"><span>Drones</span></li>
+            <li class="system" data-reveal><img src="assets/img/apps/sys-robot.jpg?v=4" alt="A humanoid robot standing against a white wall" loading="lazy" width="800" height="600"><span>Robots</span></li>
+            <li class="system" data-reveal><img src="assets/img/apps/sys-boat.jpg?v=2" alt="An unmanned surface vessel at sea" loading="lazy" width="800" height="600"><span>Boats</span></li>
+            <li class="system" data-reveal><img src="assets/img/apps/sys-security.jpg?v=2" alt="A security camera against a blue sky" loading="lazy" width="800" height="600"><span>Security</span></li>
+        </ul>
     </div>
 </section>
 
