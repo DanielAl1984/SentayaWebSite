@@ -84,9 +84,10 @@ main:focus { outline: none; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-6) var(--space-10); margin-top: var(--space-10); text-shadow: none; }
 .hero .sy-more { color: #fff; }
 /* Title card: the film's closing frame, kept on screen over the footage */
-.hero-logo { width: clamp(220px, 34vw, 600px); height: auto; margin: 0 auto; filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.45)); }
+/* Sits a little above the middle of the hero */
+.hero .hero-in { margin-top: -10vh; }
 .hero .hero-text h1 {
-    margin-top: clamp(var(--space-9), 4vw, var(--space-12));
+    margin-top: 0;
     font-size: clamp(26px, 4vw, 72px); font-weight: 700; line-height: 1.12;
     letter-spacing: 0.02em; text-transform: uppercase;
 }
