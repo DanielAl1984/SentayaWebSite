@@ -497,3 +497,7 @@ main:focus { outline: none; }
 .card-fig .sep { display: inline-block; }
 .card-fig b .sep { font-size: inherit; color: inherit; }
 .card-fig .sy-sr-only { margin: -1px; }
+
+/* LinkedIn icons in the lime gradient */
+.person .li svg { fill: url(#li-grad); filter: drop-shadow(0 0 6px rgba(159, 201, 10, 0.25)); transition: filter var(--duration-fast) linear; }
+.person .li:hover svg, .person .li:focus-visible svg { filter: brightness(1.15) drop-shadow(0 0 10px rgba(159, 201, 10, 0.5)); }
