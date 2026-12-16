@@ -63,12 +63,12 @@ main:focus { outline: none; }
 }
 .hero-bg { position: absolute; inset: 0; z-index: -1; }
 .hero-media { width: 100%; height: 100%; object-fit: cover; }
-/* Scrim: an even dark wash plus a darker centre, so white text and buttons
-   stay readable on the brightest frames of the footage */
+/* Scrim: an even dark wash plus a darker centre, so the white title card
+   stays readable on the brightest frames of the footage */
 .hero-bg::after {
     content: ""; position: absolute; inset: 0;
     background:
-        radial-gradient(ellipse 65% 55% at 50% 50%, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 80%),
+        radial-gradient(ellipse 65% 55% at 50% 50%, rgba(0, 0, 0, 0.40), rgba(0, 0, 0, 0) 80%),
         linear-gradient(180deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.18) 45%, rgba(0, 0, 0, 0.45) 100%);
 }
 .hero-in { width: 100%; }
@@ -83,6 +83,31 @@ main:focus { outline: none; }
 .hero-lead { max-width: 640px; margin: var(--space-9) auto 0; font-size: var(--text-lg); line-height: 1.45; color: #fff; text-wrap: balance; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-6) var(--space-10); margin-top: var(--space-10); text-shadow: none; }
 .hero .sy-more { color: #fff; }
+/* Title card: the film's closing frame, kept on screen over the footage */
+.hero-logo { width: clamp(220px, 34vw, 600px); height: auto; margin: 0 auto; filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.45)); }
+.hero .hero-text h1 {
+    margin-top: clamp(var(--space-9), 4vw, var(--space-12));
+    font-size: clamp(26px, 4vw, 72px); font-weight: 700; line-height: 1.12;
+    letter-spacing: 0.02em; text-transform: uppercase;
+}
+.hero .hero-text h1 em { display: block; color: var(--color-accent); }
+.hero-sub {
+    margin-top: clamp(var(--space-6), 2.2vw, var(--space-10));
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3) var(--space-10);
+    font-size: clamp(11px, 1.05vw, 17px); font-weight: var(--weight-medium); line-height: 1.4;
+    letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85);
+}
+.hero-sub span + span { position: relative; }
+.hero-sub span + span::before {
+    content: ""; position: absolute; left: calc(-1 * var(--space-10) / 2 - 4px); top: 50%;
+    width: 8px; height: 8px; margin-top: -4px; background: var(--color-accent); transform: skewX(-30deg);
+}
+.hero .hero-text { max-width: 1120px; }
+.hero .hero-actions { margin-top: clamp(var(--space-10), 4vw, var(--space-12)); }
+@media (max-width: 760px) {
+    .hero-sub { flex-direction: column; font-size: 10px; letter-spacing: 0.1em; }
+    .hero-sub span + span::before { display: none; }
+}
 
 
 .media-frame {
