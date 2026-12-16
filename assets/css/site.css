@@ -490,3 +490,10 @@ main:focus { outline: none; }
     -webkit-text-fill-color: initial;
 }
 .hero-sub .sep { width: 0.55em; height: 0.55em; margin: 0 0.75em 0 0.55em; vertical-align: 0.02em; }
+.figure-num .sep, .card-num .sep { width: 0.22em; height: 0.22em; margin: 0 0.12em 0 0.08em; vertical-align: 0.2em; }
+.partners-hw .sep { width: 0.42em; height: 0.42em; margin: 0 0.4em 0 0.3em; vertical-align: 0.06em; }
+.figure small .sep, .card-body > p .sep, .card-fig span .sep { width: 0.5em; height: 0.5em; margin: 0 0.4em 0 0.3em; vertical-align: 0.02em; }
+.card-fig b .sep { width: 0.22em; height: 0.22em; margin: 0 0.12em 0 0.08em; vertical-align: 0.2em; }
+.card-fig .sep { display: inline-block; }
+.card-fig b .sep { font-size: inherit; color: inherit; }
+.card-fig .sy-sr-only { margin: -1px; }
