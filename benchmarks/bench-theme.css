@@ -14,7 +14,7 @@
     --navy:   var(--color-bg-alt);
     --line:   var(--color-line);
     --teal:   var(--color-accent-ink);
-    --lime:   #6E9A00;
+    --lime:   var(--color-accent);
     --shade:  var(--color-accent-tint);
     --blue:   var(--color-link-hover);
     --mono:   var(--font-mono);
@@ -176,7 +176,7 @@ button, select, input, .cta, .secondary-link, .saving, .pill, .tags span { borde
 .sy-lab .lab-date { margin: var(--space-10) 0 var(--space-9); font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-text-muted); }
 .sy-lab .hero { border-radius: var(--radius-lg); background: var(--color-bg-alt); border: 0; padding: clamp(var(--space-10), 5vw, var(--space-13)); overflow: hidden; }
 .sy-lab .hero:before {
-    background: linear-gradient(90deg, rgba(255,255,255,0.96) 15%, rgba(255,255,255,0.82) 55%, rgba(255,255,255,0.35)), var(--hero) !important;
+    background: linear-gradient(90deg, rgba(0,0,0,0.92) 15%, rgba(0,0,0,0.78) 55%, rgba(0,0,0,0.30)), var(--hero) !important;
     background-size: cover !important; background-position: center !important; opacity: 1;
 }
 .sy-lab .hero h1 { font-size: clamp(40px, 5vw, 72px) !important; margin: var(--space-6) 0 var(--space-9); max-width: 16ch; color: var(--color-text); }
@@ -277,3 +277,23 @@ button:focus-visible, select:focus-visible, .cta:focus-visible { outline-offset:
 /* The photo overhangs the box by 2px: at fractional box heights its edge row otherwise shows as a grey seam */
 .panel-hero-bg { position: absolute; inset: -2px; z-index: -1; background-position: center; background-size: cover; background-repeat: no-repeat; }
 @media (max-width: 800px) { .panel-hero { padding: 32px 24px; } }
+
+/* ============================================================
+   v5 polish: logo-gradient green type and lit panels on the
+   benchmark pages
+   ============================================================ */
+h1 span, .sy-lab .stat b, .sy-lab .big-number, .sy-sntv .sntv .metric-main {
+    background: var(--grad-lime);
+    -webkit-background-clip: text; background-clip: text; color: transparent !important;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    filter: drop-shadow(0 0 20px rgba(159, 201, 10, 0.25));
+}
+.sy-sntv .saving, .sy-lab button.primary, .cta { background: var(--grad-lime-fill) !important; border-color: transparent !important; }
+.eyebrow::before { filter: drop-shadow(0 0 6px rgba(159, 201, 10, 0.45)); }
+.panel-hero, .sy-lab .hero { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+.sy-sntv .section:nth-of-type(odd) {
+    background: radial-gradient(ellipse 55% 45% at 50% 0%, var(--glow-lime), transparent 70%), var(--color-bg-alt);
+}
+.sy-sntv .comparison td.sntv, .sy-sntv .comparison th.sntv { background: linear-gradient(180deg, rgba(159, 201, 10, 0.16), rgba(159, 201, 10, 0.08)); }
+.sy-lab .stat { background: radial-gradient(ellipse 90% 90% at 0% 0%, rgba(159, 201, 10, 0.10), transparent 70%), var(--color-bg-alt); }
+.sy-lab .scene.active { background: linear-gradient(160deg, rgba(159, 201, 10, 0.22), rgba(159, 201, 10, 0.06)); }

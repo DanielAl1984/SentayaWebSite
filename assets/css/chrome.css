@@ -197,3 +197,14 @@ html { background: var(--color-bg); }
 .sy-btn, .sy-skip {
     clip-path: polygon(var(--cut-sm) 0, 100% 0, 100% calc(100% - var(--cut-sm)), calc(100% - var(--cut-sm)) 100%, 0 100%, 0 var(--cut-sm));
 }
+
+/* ── v5 dark: values the light theme hard-coded ─────────── */
+.sy-footer a { color: var(--color-text-muted); }
+.sy-btn--dark:hover { background: #D2D2D7; border-color: #D2D2D7; }
+
+/* ── v5 polish: lime buttons carry the logo gradient ───── */
+.sy-btn:not(.sy-btn--secondary):not(.sy-btn--dark) { background: var(--grad-lime-fill); border-color: transparent; }
+.sy-btn:not(.sy-btn--secondary):not(.sy-btn--dark):hover { background: var(--grad-lime-fill); filter: brightness(1.1) saturate(1.1); }
+.sy-label::before { filter: drop-shadow(0 0 6px rgba(159, 201, 10, 0.45)); }
+.sy-nav { border-bottom: 0; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08); }
+.sy-footer { background: radial-gradient(ellipse 70% 120% at 15% 0%, var(--glow-lime), transparent 60%), var(--color-bg-alt); }

@@ -1,5 +1,5 @@
 /* ============================================================
-   Sentaya AI: design tokens (v3, light)
+   Sentaya AI: design tokens (v5, dark: v3 turned 180 degrees)
    Follows the Apple-derived DESIGN.md (Downloads/DESIGN (1).md):
    white and silver backgrounds, #1D1D1F text, rounded cards,
    pill buttons, weights 400 and 600.
@@ -9,39 +9,45 @@
    ============================================================ */
 
 :root {
-    color-scheme: light;
+    color-scheme: dark;
 
     /* Colour */
-    --color-bg:            #FFFFFF;
-    --color-bg-alt:        #F5F5F7;   /* silver section */
-    --color-bg-deep:       #F5F5F7;
-    --color-surface:       #FFFFFF;   /* card on a silver section */
-    --color-surface-alt:   #F5F5F7;   /* card on a white section */
-    --color-surface-2:     #FFFFFF;
-    --color-surface-solid: #FFFFFF;
-    --color-navy:          #1D1D1F;
-    --color-navy-mid:      #F5F5F7;
-    --color-line:          #D2D2D7;
-    --color-line-soft:     rgba(0, 0, 0, 0.08);
-    --color-line-strong:   #86868B;
-    --color-text:          #1D1D1F;
-    --color-text-muted:    #37373A;   /* 11.6:1 on white, 10.6:1 on silver */
-    --color-text-subtle:   #37373A;
-    --color-text-faint:    #5A5A5F;   /* 5.1:1: secondary text and figures */
-    --color-link:          #4D6B00;   /* brand green ink: 6.4:1 on white */
-    --color-link-hover:    #3A5200;
+    --color-bg:            #000000;
+    --color-bg-alt:        #111113;   /* raised section */
+    --color-bg-deep:       #111113;
+    --color-surface:       #1C1C1E;   /* card on a raised section */
+    --color-surface-alt:   #161618;   /* card on a black section */
+    --color-surface-2:     #1C1C1E;
+    --color-surface-solid: #1C1C1E;
+    --color-navy:          #F5F5F7;
+    --color-navy-mid:      #111113;
+    --color-line:          #38383A;
+    --color-line-soft:     rgba(255, 255, 255, 0.10);
+    --color-line-strong:   #8E8E93;
+    --color-text:          #F5F5F7;
+    --color-text-muted:    #C7C7CC;   /* 12.6:1 on black, 9.9:1 on the cards */
+    --color-text-subtle:   #C7C7CC;
+    --color-text-faint:    #A1A1A6;   /* 7.8:1 on black: secondary text and figures */
+    --color-link:          #A6D111;   /* brand lime as link text: 11:1 on black */
+    --color-link-hover:    #C2E83A;
     --color-accent:        #9FC90A;   /* Sentaya lime: fills, marks, buttons */
     --color-accent-hover:  #B4DC1E;
-    --color-accent-ink:    #4D6B00;   /* lime as readable text: 6.4:1 on white */
-    --color-accent-tint:   rgba(159, 201, 10, 0.14);
-    --color-accent-line:   rgba(77, 107, 0, 0.35);
+    --color-accent-ink:    #A6D111;   /* lime as readable text on black */
+    --color-accent-tint:   rgba(159, 201, 10, 0.16);
+    --color-accent-line:   rgba(166, 209, 17, 0.45);
     --color-accent-glow:   rgba(159, 201, 10, 0.35);
     --color-on-accent:     #1D1D1F;
-    --color-danger:        #B64400;
-    --color-danger-tint:   rgba(182, 68, 0, 0.10);
-    --color-reference:     #86868B;   /* the baseline codec in charts */
-    --color-scrim:         rgba(255, 255, 255, 0.78);
+    --color-danger:        #FF7A3D;
+    --color-danger-tint:   rgba(255, 122, 61, 0.14);
+    --color-reference:     #8E8E93;   /* the baseline codec in charts */
+    --color-scrim:         rgba(0, 0, 0, 0.72);
     --color-media:         #000000;   /* behind videos */
+
+    /* v5 gradients: the logo's greens, lit for a black page */
+    --grad-lime:      linear-gradient(100deg, #E2F76A 0%, #B4DC1E 38%, #9FC90A 62%, #6FA314 100%);
+    --grad-lime-fill: linear-gradient(135deg, #C9EC3C 0%, #9FC90A 55%, #7DA912 100%);
+    --grad-hairline:  linear-gradient(160deg, rgba(180, 220, 30, 0.55) 0%, rgba(255, 255, 255, 0.10) 35%, rgba(255, 255, 255, 0.04) 100%);
+    --glow-lime:      rgba(159, 201, 10, 0.10);
 
     /* Type: Montserrat (Google Fonts), system sans as fallback */
     --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
@@ -103,8 +109,8 @@
     --deck-green-1: #A0C90B;
     --deck-green-2: #6C921B;
     --deck-green-3: #517700;
-    --shadow:      0 4px 24px rgba(0, 0, 0, 0.06);
-    --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.10);
+    --shadow:      0 4px 24px rgba(0, 0, 0, 0.5);
+    --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.6);
     --glow-accent: 0 0 0 var(--space-1) var(--color-accent-line);
     --blur-glass:  saturate(180%) blur(20px);
     --border:        var(--space-1) solid var(--color-line);

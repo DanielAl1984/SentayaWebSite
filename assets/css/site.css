@@ -367,6 +367,97 @@ main:focus { outline: none; }
 .band:not(.band--alt) .person { background: var(--color-surface-alt); }
 .band--alt .eval-form { background: var(--color-surface); }
 
+
+/* ── v5 dark: values the light theme hard-coded ─────────── */
+/* The final step stays the inverted card: light on the dark page */
+.step.is-final p { color: #3A3A3C; }
+.step.is-final .step-when { color: #4D6B00; }
+.figure-num { background: linear-gradient(90deg, var(--color-accent-ink), #C2E83A); -webkit-background-clip: text; background-clip: text; }
+.person .li:hover, .person .li:focus-visible { color: #4A9BE8; }
+
+/* ============================================================
+   v5 polish: gradient green type, lit sections, glass-edged cards
+   ============================================================ */
+
+/* Green words in headings: the logo gradient, with a soft glow */
+.head h2 em, .cta h2 em, .evaluate-intro h2 em, .hero .hero-text h1 em,
+.figure-num, .card-fig b, .card-num, .gap b, .sy-sntv-figure {
+    background: var(--grad-lime); background-size: 100% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.head h2 em, .cta h2 em, .evaluate-intro h2 em { filter: drop-shadow(0 0 22px rgba(159, 201, 10, 0.28)); }
+.figure-num, .card-num, .card-fig b { filter: drop-shadow(0 0 18px rgba(159, 201, 10, 0.22)); }
+.card-fig--plain b { background: none; color: var(--color-text); filter: none; }
+
+/* Hero: the mission line shimmers slowly across the gradient */
+.hero .hero-text h1 em {
+    background-image: linear-gradient(100deg, #A6D111 0%, #E2F76A 25%, #B4DC1E 50%, #8CBB0E 75%, #A6D111 100%);
+    text-shadow: none;
+    background-size: 200% 100%;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 28px rgba(159, 201, 10, 0.35));
+    animation: lime-sheen 9s linear infinite;
+}
+@keyframes lime-sheen { to { background-position: -200% 0; } }
+
+/* Lit sections: a faint lime glow from the top of every raised band */
+.band--alt {
+    background:
+        radial-gradient(ellipse 55% 45% at 50% 0%, var(--glow-lime), transparent 70%),
+        var(--color-bg-alt);
+}
+/* Black bands: a fine dot grid, fading out towards the edges */
+.band:not(.band--alt):not(.band--partners) { position: relative; isolation: isolate; }
+.band:not(.band--alt):not(.band--partners)::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000, transparent 75%);
+            mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000, transparent 75%);
+}
+.band--figures { border-block: 1px solid rgba(255, 255, 255, 0.06); }
+.band--partners { background: var(--color-bg); }
+.partners-hw b { background: var(--grad-lime); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Cards: a hairline edge that catches the lime light from the top left */
+.card, .tile, .step:not(.is-final), .person, .hw, .eval-form, .explain div {
+    border: 1px solid transparent;
+    background:
+        linear-gradient(var(--card-bg, var(--color-surface)), var(--card-bg, var(--color-surface))) padding-box,
+        var(--grad-hairline) border-box;
+}
+.band:not(.band--alt) .card, .band:not(.band--alt) .person, .band:not(.band--alt) .hw,
+.band:not(.band--alt) .step:not(.is-final) { --card-bg: var(--color-surface-alt); }
+.band--alt .eval-form { --card-bg: var(--color-surface); }
+.card--link, .card--media { transition: transform var(--duration-reveal) var(--ease-out), filter var(--duration-reveal) var(--ease-out); }
+.card--link:hover {
+    --grad-hairline: linear-gradient(160deg, rgba(196, 236, 60, 0.95) 0%, rgba(159, 201, 10, 0.35) 40%, rgba(255, 255, 255, 0.06) 100%);
+    filter: drop-shadow(0 18px 40px rgba(159, 201, 10, 0.12));
+}
+.card--link img { filter: saturate(1.05) contrast(1.05); }
+
+/* The final step: a full lime card */
+.step.is-final { background: var(--grad-lime-fill); }
+.step.is-final h3, .step.is-final p, .step.is-final .step-when { color: #10140A; }
+
+/* Kickers and chips: lime glass */
+.card-kicker { color: #C9EC3C; background: rgba(159, 201, 10, 0.14); box-shadow: inset 0 0 0 1px rgba(159, 201, 10, 0.35); }
+
+/* Team: roles in gradient, portraits a touch warmer on hover */
+.person .role { background: var(--grad-lime); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+.portrait { transition: filter var(--duration-reveal) var(--ease-out); filter: grayscale(0.25); }
+.person:hover .portrait { filter: none; }
+
+/* Form: fields glow lime on focus */
+.field input, .field select, .field textarea { background: #0B0B0C; border-color: #3A3A3C; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+    outline: 0; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(159, 201, 10, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero .hero-text h1 em { animation: none; }
+}
+
 /* ── Applications: one row of six systems, a word each ──── */
 .systems { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4); }
 .system { display: flex; flex-direction: column; gap: var(--space-4); }
@@ -377,3 +468,17 @@ main:focus { outline: none; }
 .system span { text-align: center; font-size: var(--text-base); font-weight: var(--weight-medium); color: var(--color-text); }
 @media (max-width: 900px) { .systems { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-8); } }
 #applications .head { max-width: 1100px; }
+
+/* ── Black with a hint of green: soft lime light in the dark bands ──── */
+.band:not(.band--alt):not(.band--partners) {
+    background:
+        radial-gradient(ellipse 60% 55% at 12% 0%, rgba(159, 201, 10, 0.11), transparent 70%),
+        radial-gradient(ellipse 55% 50% at 92% 100%, rgba(111, 163, 20, 0.09), transparent 70%),
+        linear-gradient(180deg, #000 0%, #020401 100%);
+}
+.band--alt {
+    background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(159, 201, 10, 0.14), transparent 72%),
+        radial-gradient(ellipse 45% 40% at 100% 100%, rgba(111, 163, 20, 0.07), transparent 70%),
+        var(--color-bg-alt);
+}
