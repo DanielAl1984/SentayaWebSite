@@ -197,3 +197,27 @@
             .then(function () { button.disabled = false; button.textContent = 'Request evaluation'; });
     });
 })();
+
+/* Applications: tap or click a system to pin its use-case panel; hover and keyboard focus open it via CSS */
+(function () {
+    var items = document.querySelectorAll('.system');
+    if (!items.length) return;
+    function closeAll(except) {
+        items.forEach(function (li) {
+            if (li === except) return;
+            li.classList.remove('is-open');
+            li.querySelector('.system-btn').setAttribute('aria-expanded', 'false');
+        });
+    }
+    items.forEach(function (li) {
+        var btn = li.querySelector('.system-btn');
+        btn.addEventListener('click', function () {
+            var open = !li.classList.contains('is-open');
+            closeAll(li);
+            li.classList.toggle('is-open', open);
+            btn.setAttribute('aria-expanded', String(open));
+        });
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.system')) closeAll(null); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+})();
