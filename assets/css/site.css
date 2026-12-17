@@ -605,3 +605,35 @@ main:focus { outline: none; }
 }
 .system:hover .system-btn, .system.is-open .system-btn, .system:has(:focus-visible) .system-btn { filter: drop-shadow(0 0 14px rgba(159, 201, 10, 0.28)); }
 .system-drop { top: calc(75cqw + 1px); }
+
+/* ── Frames on every card: lime-to-silver hairline (cut corners included), a thin dark mat, then the card ──── */
+.card, .tile, .step:not(.is-final), .person, .hw, .eval-form, .explain div {
+    --frame: linear-gradient(135deg, rgba(196, 236, 60, 0.85) 0%, rgba(255, 255, 255, 0.16) 28%, rgba(255, 255, 255, 0.07) 64%, rgba(159, 201, 10, 0.55) 100%);
+    position: relative; isolation: isolate;
+    border: 0; background: #0B0C0A;
+}
+.card::before, .tile::before, .step:not(.is-final)::before, .person::before, .hw::before, .eval-form::before, .explain div::before {
+    content: ""; position: absolute; inset: 5px; z-index: -1; pointer-events: none;
+    background: var(--card-bg, var(--color-surface));
+    clip-path: polygon(calc(var(--cut) - 3px) 0, 100% 0, 100% calc(100% - var(--cut) + 3px), calc(100% - var(--cut) + 3px) 100%, 0 100%, 0 calc(var(--cut) - 3px));
+}
+.card::after, .tile::after, .step:not(.is-final)::after, .person::after, .hw::after, .eval-form::after, .explain div::after {
+    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: var(--frame);
+    clip-path: polygon(evenodd,
+        var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut), var(--cut) 0,
+        calc(var(--cut) + 0.4px) 1px, calc(100% - 1px) 1px, calc(100% - 1px) calc(100% - var(--cut) - 0.4px), calc(100% - var(--cut) - 0.4px) calc(100% - 1px), 1px calc(100% - 1px), 1px calc(var(--cut) + 0.4px), calc(var(--cut) + 0.4px) 1px);
+    transition: opacity 0.5s linear;
+}
+/* Photos inside cards sit inside the mat */
+.card--link, .person { padding: 5px; }
+.card--link img, .person .portrait {
+    clip-path: polygon(calc(var(--cut) - 3px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--cut) - 3px));
+}
+.card--link .card-body { padding: var(--space-9) calc(var(--space-10) - 5px) calc(var(--space-10) - 5px); }
+.person .person-body { padding-bottom: calc(var(--space-9) - 5px); }
+/* Hover: the frame lights up in full lime */
+.card--link::after, .person::after { background: var(--frame); }
+.card--link:hover, .card--link:focus-visible, .person:hover {
+    --frame: linear-gradient(135deg, #E2F76A 0%, #B4DC1E 35%, #9FC90A 65%, #6FA314 100%);
+}
