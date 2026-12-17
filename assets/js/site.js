@@ -182,19 +182,25 @@
         button.disabled = true;
         button.textContent = 'Sending…';
         status.hidden = true;
-        fetch(form.getAttribute('data-endpoint'), {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(payload)
-        })
+
+        /* Web3Forms when the form carries an access key, FormSubmit otherwise.
+           Sent as form fields (no CORS preflight) and abandoned after 15 s. */
+        var key = form.getAttribute('data-access-key');
+        var endpoint = key ? 'https://api.web3forms.com/submit' : form.getAttribute('data-endpoint');
+        var body = new FormData();
+        Object.keys(payload).forEach(function (k) { if (payload[k] != null && payload[k] !== '') body.append(k, payload[k]); });
+        if (key) { body.append('access_key', key); body.append('from_name', 'sentaya.ai website'); body.append('replyto', data.email); }
+        var ctrl = 'AbortController' in window ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+        fetch(endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body: body, signal: ctrl ? ctrl.signal : undefined })
             .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false || j.success === 'false') throw new Error(j.message || 'HTTP ' + r.status); }); })
             .then(function () { sent(data); })
             .catch(function () {
                 show('error', 'Your request was not sent.', [
-                    { text: 'Please try again in a minute, or send it by email instead.', href: mailto, link: 'Email ' + inbox }
+                    { text: 'Our form service did not answer. Your request is ready to send by email:', href: mailto, link: 'Email ' + inbox }
                 ]);
             })
-            .then(function () { button.disabled = false; button.textContent = 'Request evaluation'; });
+            .then(function () { clearTimeout(timer); button.disabled = false; button.textContent = 'Request evaluation'; });
     });
 })();
 
