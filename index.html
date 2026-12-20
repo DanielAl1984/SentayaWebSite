@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css?v=9">
 <link rel="stylesheet" href="assets/css/chrome.css?v=8">
-<link rel="stylesheet" href="assets/css/site.css?v=29">
+<link rel="stylesheet" href="assets/css/site.css?v=31">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -78,9 +78,14 @@
 </section>
 
 <!-- Partners -->
-<div class="band band--partners">
+<div class="band band--partners band--trusted">
     <div class="container">
-        <p class="partners-hw">Runs on <b>GPUs<span class="sep" aria-hidden="true"></span><span class="sy-sr-only">, </span>NPUs<span class="sep" aria-hidden="true"></span><span class="sy-sr-only">, </span>FPGAs and adaptable hardware</b></p>
+        <p class="trusted-label">Trusted by</p>
+        <ul class="trusted-logos">
+            <li><span class="trusted-word" role="img" aria-label="Israel Aerospace Industries (IAI)">IAI</span></li>
+            <li><img src="assets/img/trusted-astra.png" alt="ASTRA" width="55" height="40" loading="lazy"></li>
+            <li><img src="assets/img/trusted-starburst.png" alt="Starburst Aerospace" width="106" height="26" loading="lazy"></li>
+        </ul>
     </div>
 </div>
 
@@ -252,20 +257,6 @@
                 </div>
             </a>
         </div>
-        <dl class="explain" data-reveal>
-            <div>
-                <dt>PSNR, in dB</dt>
-                <dd>How closely the decoded picture matches the original. Higher is closer. Two videos at the same PSNR are equally faithful, so the one that needs less data wins.</dd>
-            </div>
-            <div>
-                <dt>Mbit/s</dt>
-                <dd>Megabits per second: how much of the radio link a video stream uses. A link that carries 3 Mbit/s cannot send a 6 Mbit/s stream.</dd>
-            </div>
-            <div>
-                <dt>H.264 and H.265</dt>
-                <dd>The standard video codecs inside most cameras, phones and military video links today.</dd>
-            </div>
-        </dl>
     </div>
 </section>
 
@@ -308,20 +299,20 @@
             <article class="card" data-reveal>
                 <span class="card-kicker">Video codec</span>
                 <h3>Live Video</h3>
-                <p>EO and IR video from drones, seekers and gimbal cameras, streamed over the mission link.</p>
-                <div class="card-fig"><b>48<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>58%</b><span>less bitrate than H.265 at the same PSNR<span class="sep" aria-hidden="true"></span><span class="sy-sr-only">, </span>on three drone scenes</span></div>
+                <p>Any video stream: RGB or grayscale, visible, SWIR, MWIR or LWIR, from any camera on your platform.</p>
+                <div class="card-fig card-fig--ex"><span class="card-ex-label">Example</span><span class="card-ex-name">Missile seeker video</span><b>49% less</b><span class="card-ex-desc">bitrate than <span class="term" tabindex="0">H.264<span class="term-tip" role="tooltip">The standard codec in today's cameras and video links.</span></span> at the same <span class="term" tabindex="0">PSNR<span class="term-tip" role="tooltip">Picture fidelity: how close the decoded image is to the original.</span></span></span></div>
             </article>
             <article class="card" data-reveal>
                 <span class="card-kicker">Image codec</span>
                 <h3>Still Imagery</h3>
-                <p>Single frames and satellite imagery, including 12-bit panchromatic data.</p>
-                <div class="card-fig"><b>5.4<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>8.0×</b><span>smaller than packed 12-bit raw<span class="sep" aria-hidden="true"></span><span class="sy-sr-only">, </span>on four satellite tiles at 43.9<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>49.2 dB PSNR</span></div>
+                <p>Any still imagery: satellite, aerial or other, at any resolution and bit depth.</p>
+                <div class="card-fig card-fig--ex"><span class="card-ex-label">Example</span><span class="card-ex-name">12-bit satellite tiles</span><b>5.4<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>8.0× smaller</b><span class="card-ex-desc">than <span class="term" tabindex="0">raw<span class="term-tip" role="tooltip">The uncompressed image straight from the sensor.</span></span></span></div>
             </article>
             <article class="card" data-reveal>
                 <span class="card-kicker">Sensor-data codec</span>
                 <h3>Sampled Signals</h3>
-                <p>Sampled sensor signals and serial data streams that share the same link.</p>
-                <div class="card-fig card-fig--plain"><b>On your data</b><span>No public benchmark yet. We evaluate it on recordings from your sensor.</span></div>
+                <p>Any sampled data: sensor signals, telemetry and serial streams that share the same link.</p>
+                <div class="card-fig card-fig--ex"><span class="card-ex-label">Example</span><span class="card-ex-name">RF I/Q samples</span><b>20<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>30×</b><span class="card-ex-desc">compression</span></div>
             </article>
         </div>
     </div>
@@ -342,8 +333,8 @@
                 </button>
                 <div class="pstep-drop" id="ps-1">
                     <div class="pstep-in">
-                        <p class="pstep-prob">We collect or prepare data to your requirements and validate it with you.</p>
-                        <p class="pstep-get">You get</p>
+                        <p class="pstep-prob">Data is collected and prepared with respect to requirements, then validated with the customer&#8217;s team.</p>
+                        <p class="pstep-get">Deliverable</p>
                         <p class="pstep-sol">Validated dataset and acceptance criteria</p>
                     </div>
                 </div>
@@ -355,8 +346,8 @@
                 </button>
                 <div class="pstep-drop" id="ps-2">
                     <div class="pstep-in">
-                        <p class="pstep-prob">We select the architecture, train the codec and keep you updated.</p>
-                        <p class="pstep-get">You get</p>
+                        <p class="pstep-prob">The architecture is selected and the codec is trained.</p>
+                        <p class="pstep-get">Deliverable</p>
                         <p class="pstep-sol">Progress updates and first results</p>
                     </div>
                 </div>
@@ -368,8 +359,8 @@
                 </button>
                 <div class="pstep-drop" id="ps-3">
                     <div class="pstep-in">
-                        <p class="pstep-prob">We verify the codec on your real data, with you or by your team.</p>
-                        <p class="pstep-get">You get</p>
+                        <p class="pstep-prob">The codec is verified on real data together with the customer&#8217;s team.</p>
+                        <p class="pstep-get">Deliverable</p>
                         <p class="pstep-sol">Tested codec and test report</p>
                     </div>
                 </div>
@@ -381,7 +372,7 @@
                 </button>
                 <div class="pstep-drop" id="ps-4">
                     <div class="pstep-in">
-                        <p class="pstep-prob">We deploy the codec, both encoder and decoder, on your real-time system.</p>
+                        <p class="pstep-prob">The codec, both encoder and decoder, is deployed on the customer&#8217;s real-time system.</p>
                         <p class="pstep-get">Runs on</p>
                         <p class="pstep-sol">GPUs, NPUs, FPGAs and other hardware</p>
                     </div>
@@ -482,7 +473,7 @@
         <div class="evaluate">
             <div class="evaluate-intro" data-reveal>
                 <h2 id="evaluate-title">Request an Evaluation on <em>Your Data.</em></h2>
-                <p>A pilot typically takes 2-3 weeks, depending on scope and data readiness. Technical details and demos are shared under NDA.</p>
+                <p>A pilot typically takes 2<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>3 weeks, depending on scope and data readiness. Technical details and demos are shared under NDA.</p>
                 <ul class="evaluate-points">
                     <li>Real sensor recordings, or simulated data when yours are restricted.</li>
                     <li>A tested codec for your target hardware at the end.</li>

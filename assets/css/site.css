@@ -753,3 +753,49 @@ main:focus { outline: none; }
 .psteps .pstep:nth-child(-n + 2) .pstep-when, .psteps .pstep:nth-child(-n + 2) .pstep-ico { color: #D6E9A6; }
 .psteps .pstep:nth-child(n + 3) .pstep-title, .psteps .pstep:nth-child(n + 3) .pstep-when, .psteps .pstep:nth-child(n + 3) .pstep-ico { color: #10140A; }
 .psteps .pstep:nth-child(4) .pstep-rail i { background: var(--color-accent); box-shadow: none; }
+
+/* ── Trusted by (2026-12-20) ──── */
+.band--trusted { padding-block: var(--space-9) var(--space-10); text-align: center; }
+.trusted-label { margin: 0 0 var(--space-5); font-size: 11px; font-weight: var(--weight-medium); letter-spacing: 0.22em; text-transform: uppercase; color: #6E6E74; }
+.trusted-logos { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; gap: clamp(32px, 6vw, 72px); }
+.trusted-logos img, .trusted-word { opacity: 0.45; transition: opacity 0.3s linear; }
+.trusted-logos img { display: block; height: 40px; width: auto; }
+.trusted-logos li:last-child img { height: 26px; }
+.trusted-word { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: 0.08em; line-height: 1; color: #fff; }
+.trusted-logos li:hover img, .trusted-logos li:hover .trusted-word { opacity: 1; }
+@media (max-width: 600px) { .trusted-logos img { height: 30px; } .trusted-logos li:last-child img { height: 20px; } .trusted-word { font-size: 22px; } }
+
+/* ── Results: two-bar comparison instead of the glossary ──── */
+.compare { --ease-card: cubic-bezier(0.16, 1, 0.3, 1); max-width: 760px; margin: var(--space-13, 56px) auto 0; }
+.compare-title { margin: 0 0 var(--space-10); text-align: center; font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; letter-spacing: var(--tracking-display); color: var(--color-text); }
+.compare-title em { color: var(--color-accent-ink); }
+.compare-row { display: grid; grid-template-columns: 110px 1fr 110px; align-items: center; gap: var(--space-5); margin-bottom: var(--space-5); }
+.compare-name { font-size: 14px; color: var(--color-text-muted); }
+.compare-track { display: block; height: 6px; background: #161618; }
+.compare-fill { display: block; height: 100%; width: 0; background: #4A4A4F; transition: width 1.4s var(--ease-card) 0.2s; }
+.compare-val { font-size: 14px; text-align: right; color: var(--color-text-muted); white-space: nowrap; }
+.compare-row.is-us .compare-name { font-weight: var(--weight-medium); color: var(--color-text); }
+.compare-row.is-us .compare-fill { background: var(--color-accent); transition-delay: 0.45s; }
+.compare-row.is-us .compare-val { font-weight: var(--weight-medium); color: var(--color-accent-ink); }
+.compare.is-visible .compare-fill, html:not(.js) .compare-fill { width: 100%; }
+.compare.is-visible .is-us .compare-fill, html:not(.js) .is-us .compare-fill { width: 47%; }
+.compare-val .sep { width: 0.22em; height: 0.22em; margin: 0 0.15em; vertical-align: 0.2em; }
+.compare-note { margin: var(--space-8) 0 0; text-align: center; font-size: 12px; color: #6E6E74; }
+.term { position: relative; border-bottom: 1px dotted #6E6E74; cursor: help; }
+.term:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.term-tip { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 5; transform: translate(-50%, 4px); width: 220px; padding: 10px 12px;
+    background: #161618; color: var(--color-text-muted); font-size: 12px; line-height: 1.45; text-align: left;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s linear, transform 0.2s var(--ease-card); }
+.term:hover .term-tip, .term:focus .term-tip { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 600px) { .compare-row { grid-template-columns: 70px 1fr 84px; gap: var(--space-3); } }
+@media (prefers-reduced-motion: reduce) { .compare-fill { transition: none; } }
+
+/* ── Codec cards: general text + one example (2026-12-20) ──── */
+.card-fig--ex span.card-ex-label { display: block; margin: 0 0 var(--space-2); font-size: 11px; font-weight: var(--weight-medium); letter-spacing: 0.16em; text-transform: uppercase; color: #6E6E74; }
+.card-fig--ex span.card-ex-name { display: block; margin: 0 0 var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted); }
+.card-fig--ex b { font-size: var(--text-2xl, 28px); }
+.card-fig--ex span.card-ex-desc { display: block; margin-top: var(--space-2); }
+.card-fig .term, .card-fig .term-tip { margin: 0; }
+.card-fig span.term { display: inline; }
+.card-fig span.term-tip { display: block; position: absolute; margin: 0; font-size: 12px; }
+#codecs .card { overflow: visible; }
