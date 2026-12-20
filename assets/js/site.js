@@ -160,6 +160,13 @@
         ]);
     }
 
+    /* Back from a normal Web3Forms submit */
+    if (/[?&]sent=1/.test(location.search)) {
+        form.classList.add('is-sent');
+        show('success', 'Thank you. Your request has been sent.', [{ text: 'We will reply by email shortly.' }]);
+        if (history.replaceState) history.replaceState(null, '', location.pathname + '#evaluate');
+    }
+
     form.addEventListener('submit', function (e) {
         e.preventDefault();
         var first = null;
@@ -196,6 +203,14 @@
             .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false || j.success === 'false') throw new Error(j.message || 'HTTP ' + r.status); }); })
             .then(function () { sent(data); })
             .catch(function () {
+                /* Background send failed: do a normal page submit to Web3Forms (no CORS involved),
+                   which returns the visitor to ?sent=1. Without a key, offer the email instead. */
+                if (key && !form.getAttribute('data-native-tried')) {
+                    form.setAttribute('data-native-tried', '1');
+                    var subj = form.querySelector('input[name="subject"]'); if (subj) subj.value = subject;
+                    HTMLFormElement.prototype.submit.call(form);
+                    return;
+                }
                 show('error', 'Your request was not sent.', [
                     { text: 'Our form service did not answer. Your request is ready to send by email:', href: mailto, link: 'Email ' + inbox }
                 ]);
@@ -207,6 +222,7 @@
 /* Applications: tap or click a system to pin its use-case panel; hover and keyboard focus open it via CSS */
 (function () {
     var items = document.querySelectorAll('.system');
+    /* (in-flow panels: see site.css 'In-flow hover') */
     if (!items.length) return;
     function closeAll(except) {
         items.forEach(function (li) {
@@ -225,5 +241,29 @@
         });
     });
     document.addEventListener('click', function (e) { if (!e.target.closest('.system')) closeAll(null); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+})();
+
+/* How it works: tap or click a week card to pin it open; hover and keyboard focus open it via CSS */
+(function () {
+    var items = document.querySelectorAll('.pstep');
+    if (!items.length) return;
+    function closeAll(except) {
+        items.forEach(function (li) {
+            if (li === except) return;
+            li.classList.remove('is-open');
+            li.querySelector('.pstep-btn').setAttribute('aria-expanded', 'false');
+        });
+    }
+    items.forEach(function (li) {
+        var btn = li.querySelector('.pstep-btn');
+        btn.addEventListener('click', function () {
+            var open = !li.classList.contains('is-open');
+            closeAll(li);
+            li.classList.toggle('is-open', open);
+            btn.setAttribute('aria-expanded', String(open));
+        });
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.pstep')) closeAll(null); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
 })();
