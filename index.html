@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css?v=9">
 <link rel="stylesheet" href="assets/css/chrome.css?v=8">
-<link rel="stylesheet" href="assets/css/site.css?v=31">
+<link rel="stylesheet" href="assets/css/site.css?v=33">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -37,10 +37,11 @@
         </a>
         <nav class="sy-menu" aria-label="Primary">
             <ul class="sy-links" id="menu">
-                <li><a href="#applications">Applications</a></li>
-                <li><a href="#benchmarks">Benchmarks</a></li>
+                <li><a href="#about">About</a></li>
                 <li><a href="#codecs">Codecs</a></li>
                 <li><a href="#how">How it works</a></li>
+                <li><a href="#applications">Applications</a></li>
+                <li><a href="#benchmarks">Benchmarks</a></li>
                 <li><a href="#team">Team</a></li>
             </ul>
         </nav>
@@ -64,7 +65,7 @@
     </div>
     <div class="container hero-in">
         <div class="hero-text">
-            <h1 id="hero-title">Compression Engineered <em>for the Mission</em></h1>
+            <h1 id="hero-title">Compression <em>Engineered for the Mission</em></h1>
             <p class="hero-sub"><span>Streaming <strong class="hero-hl">video<span class="sep" aria-hidden="true"></span>imagery &amp; sensor telemetry</strong></span> <span>Compressed on the edge</span></p>
             <div class="hero-actions">
                 <a class="sy-more" href="#evaluate">Request evaluation</a>
@@ -88,6 +89,38 @@
         </ul>
     </div>
 </div>
+
+<!-- About: who we are, text left and photos right -->
+<section class="band band--about" id="about" aria-labelledby="about-title">
+    <div class="container about">
+        <div class="about-text" data-reveal>
+            <p class="sy-label sy-label--accent">Who we are</p>
+            <h2 id="about-title">Every System Is Different. <em>So Is Every Sentaya Codec.</em></h2>
+            <p class="about-lead">Sentaya builds AI compression for defense and space systems. Instead of one generic codec, we train a codec for each system: on its own sensor data, for its link and for the hardware it runs on.</p>
+            <p class="about-more">Our team comes from video engineering at Elbit Systems, signal processing research at Fraunhofer, AI leadership and 14 years of defense programs. In six months we went from the ASTRA accelerator to a paid pilot with IAI.</p>
+            <ul class="about-points">
+                <li><b>Trained on your data</b><span>Each codec learns your sensor, your scenes and your data format.</span></li>
+                <li><b>Built for your hardware</b><span>Runs at the edge on GPUs, NPUs and FPGAs.</span></li>
+                <li><b>Delivered in weeks</b><span>A tested codec in about 3 weeks, all under NDA.</span></li>
+            </ul>
+            <a class="sy-more" href="#team">Meet the team</a>
+        </div>
+        <div class="about-media" data-reveal>
+            <figure class="about-shot about-shot--main">
+                <img src="assets/img/apps/drones.jpg" alt="A soldier holding a small reconnaissance drone in the field" width="1200" height="800" loading="lazy">
+                <figcaption>Drone video</figcaption>
+            </figure>
+            <figure class="about-shot">
+                <img src="assets/img/apps/satellites.jpg" alt="A spacecraft in orbit above the Earth" width="1200" height="800" loading="lazy">
+                <figcaption>Satellite imagery</figcaption>
+            </figure>
+            <figure class="about-shot">
+                <img src="assets/img/apps/interceptors.jpg" alt="An interceptor missile launching from a mobile launcher" width="1200" height="800" loading="lazy">
+                <figcaption>Seeker video</figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
 
 <!-- Figures: every number names its codec, data and baseline -->
 <section class="band band--alt band--figures" aria-label="Key figures">
@@ -113,149 +146,6 @@
                 <p>typical pilot</p>
                 <small>Depends on scope and data readiness</small>
             </div>
-        </div>
-    </div>
-</section>
-
-<!-- Applications -->
-<section class="band" id="applications" aria-labelledby="apps-title">
-    <div class="container">
-        <div class="head" data-reveal>
-            <h2 id="apps-title">Built for Every System That Sends <em>Video<span class="sep" aria-hidden="true"></span>Imagery and Sensor Data</em>.</h2>
-        </div>
-        <ul class="systems">
-            <li class="system" data-reveal>
-                <button class="system-btn" type="button" aria-expanded="false" aria-controls="sd-interceptors">
-                    <span class="system-media"><span class="system-icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3"/><path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3"/><path d="M14 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg></span><img src="assets/img/apps/sys-interceptor.jpg" alt="An interceptor missile launching from a mobile launcher" loading="lazy" width="800" height="600"></span>
-                    <span class="system-name">Interceptors</span>
-                </button>
-                <div class="system-drop" id="sd-interceptors">
-                    <div class="sd-in">
-                        <p class="sd-name" aria-hidden="true">Interceptors</p>
-                        <p class="sd-prob">The seeker sees 48 Mbit/s. The link carries 10.</p>
-                        <p class="sd-sol"><strong>49%</strong> less bitrate than H.264</p>
-                        <p class="sd-note">Missile clip, same PSNR</p>
-                        <a class="sd-link" href="benchmarks/drone/index.html">See the benchmark<span aria-hidden="true"> ›</span></a>
-                    </div>
-                </div>
-            </li>
-            <li class="system" data-reveal>
-                <button class="system-btn" type="button" aria-expanded="false" aria-controls="sd-satellites">
-                    <span class="system-media"><span class="system-icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.707 6.293l2.586 -2.586a1 1 0 0 1 1.414 0l5.586 5.586a1 1 0 0 1 0 1.414l-2.586 2.586a1 1 0 0 1 -1.414 0l-5.586 -5.586a1 1 0 0 1 0 -1.414"/><path d="M6 10l-3 3l3 3l3 -3"/><path d="M10 6l3 -3l3 3l-3 3"/><path d="M12 12l1.5 1.5"/><path d="M14.5 17a2.5 2.5 0 0 0 2.5 -2.5"/><path d="M15 21a6 6 0 0 0 6 -6"/></svg></span><img src="assets/img/apps/sys-satellite.jpg?v=3" alt="A navigation satellite in orbit above Earth" loading="lazy" width="800" height="600"></span>
-                    <span class="system-name">Satellites</span>
-                </button>
-                <div class="system-drop" id="sd-satellites">
-                    <div class="sd-in">
-                        <p class="sd-name" aria-hidden="true">Satellites</p>
-                        <p class="sd-prob">Only 2% of collected imagery reaches the ground.</p>
-                        <p class="sd-sol"><strong>5.4<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>8.0×</strong> smaller than raw</p>
-                        <p class="sd-note">Four 12-bit tiles</p>
-                        <a class="sd-link" href="benchmarks/image-lab/index.html">See the benchmark<span aria-hidden="true"> ›</span></a>
-                    </div>
-                </div>
-            </li>
-            <li class="system" data-reveal>
-                <button class="system-btn" type="button" aria-expanded="false" aria-controls="sd-drones">
-                    <span class="system-media"><span class="system-icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10h4v4h-4l0 -4"/><path d="M10 10l-3.5 -3.5"/><path d="M9.96 6a3.5 3.5 0 1 0 -3.96 3.96"/><path d="M14 10l3.5 -3.5"/><path d="M18 9.96a3.5 3.5 0 1 0 -3.96 -3.96"/><path d="M14 14l3.5 3.5"/><path d="M14.04 18a3.5 3.5 0 1 0 3.96 -3.96"/><path d="M10 14l-3.5 3.5"/><path d="M6 14.04a3.5 3.5 0 1 0 3.96 3.96"/></svg></span><img src="assets/img/apps/sys-drone.jpg?v=2" alt="A quadcopter drone flying in the sky" loading="lazy" width="800" height="600"></span>
-                    <span class="system-name">Drones</span>
-                </button>
-                <div class="system-drop" id="sd-drones">
-                    <div class="sd-in">
-                        <p class="sd-name" aria-hidden="true">Drones</p>
-                        <p class="sd-prob">The link drops from 10.8 to 3.3 Mbit/s at 4 miles.</p>
-                        <p class="sd-sol"><strong>48<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>58%</strong> less bitrate than H.265</p>
-                        <p class="sd-note">Three drone scenes, same PSNR</p>
-                        <a class="sd-link" href="benchmarks/venice/index.html">See the benchmark<span aria-hidden="true"> ›</span></a>
-                    </div>
-                </div>
-            </li>
-            <li class="system" data-reveal>
-                <button class="system-btn" type="button" aria-expanded="false" aria-controls="sd-robots">
-                    <span class="system-media"><span class="system-icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -4"/><path d="M12 2v2"/><path d="M9 12v9"/><path d="M15 12v9"/><path d="M5 16l4 -2"/><path d="M15 14l4 2"/><path d="M9 18h6"/><path d="M10 8v.01"/><path d="M14 8v.01"/></svg></span><img src="assets/img/apps/sys-robot.jpg?v=4" alt="A humanoid robot standing against a white wall" loading="lazy" width="800" height="600"></span>
-                    <span class="system-name">Robots</span>
-                </button>
-                <div class="system-drop" id="sd-robots">
-                    <div class="sd-in">
-                        <p class="sd-name" aria-hidden="true">Robots</p>
-                        <p class="sd-prob">Driven by video over links as thin as 10 Mbit/s.</p>
-                        <p class="sd-sol"><strong>HD</strong> that fits the link</p>
-                    </div>
-                </div>
-            </li>
-            <li class="system" data-reveal>
-                <button class="system-btn" type="button" aria-expanded="false" aria-controls="sd-boats">
-                    <span class="system-media"><span class="system-icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-6h8l4 6"/><path d="M7 7v-4h-1"/></svg></span><img src="assets/img/apps/sys-boat.jpg?v=2" alt="An unmanned surface vessel at sea" loading="lazy" width="800" height="600"></span>
-                    <span class="system-name">Boats</span>
-                </button>
-                <div class="system-drop" id="sd-boats">
-                    <div class="sd-in">
-                        <p class="sd-name" aria-hidden="true">Boats</p>
-                        <p class="sd-prob">Beyond 17 km, video goes by satellite at up to $6 per GB.</p>
-                        <p class="sd-sol"><strong>Fewer bytes</strong> per hour of video</p>
-                    </div>
-                </div>
-            </li>
-            <li class="system" data-reveal>
-                <button class="system-btn" type="button" aria-expanded="false" aria-controls="sd-security">
-                    <span class="system-media"><span class="system-icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2"/><path d="M8 14a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M19 7v7a7 7 0 0 1 -14 0v-7"/><path d="M12 14l.01 0"/></svg></span><img src="assets/img/apps/sys-security.jpg?v=2" alt="A security camera against a blue sky" loading="lazy" width="800" height="600"></span>
-                    <span class="system-name">Security</span>
-                </button>
-                <div class="system-drop" id="sd-security">
-                    <div class="sd-in">
-                        <p class="sd-name" aria-hidden="true">Security</p>
-                        <p class="sd-prob">One camera writes 1.3 TB of video a month.</p>
-                        <p class="sd-sol"><strong>Less storage</strong> for the same footage</p>
-                    </div>
-                </div>
-            </li>
-        </ul>
-    </div>
-</section>
-
-<!-- Benchmarks -->
-<section class="band band--alt" id="benchmarks" aria-labelledby="bench-title">
-    <div class="container">
-        <div class="head" data-reveal>
-            <h2 id="bench-title">Check the Results Yourself.</h2>
-            <p>Each comparison can be inspected frame by frame.</p>
-        </div>
-        <div class="cards cards--4">
-            <a class="card card--link" href="benchmarks/venice/index.html" data-reveal>
-                <img src="benchmarks/venice/media/hero.jpg" alt="" loading="lazy" width="1440" height="810">
-                <div class="card-body">
-                    <div class="card-num">48<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>58%</div>
-                    <h3>Drone</h3>
-                    <p>Video codec vs H.265. Three drone scenes at the same PSNR.</p>
-                    <span class="sy-more">Open</span>
-                </div>
-            </a>
-            <a class="card card--link" href="benchmarks/drone/index.html" data-reveal>
-                <img src="benchmarks/drone/media/hero.jpg" alt="" loading="lazy" width="1440" height="900">
-                <div class="card-body">
-                    <div class="card-num">49%</div>
-                    <h3>Missile</h3>
-                    <p>Video codec vs H.264. One 1920×1200 missile clip at 38.2 dB PSNR.</p>
-                    <span class="sy-more">Open</span>
-                </div>
-            </a>
-            <a class="card card--link" href="benchmarks/image-lab/index.html" data-reveal>
-                <img src="benchmarks/image-lab/assets/card.jpg" alt="" loading="lazy" width="1188" height="648">
-                <div class="card-body">
-                    <div class="card-num">5.4<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>8.0×</div>
-                    <h3>Satellite</h3>
-                    <p>Image codec vs packed 12-bit raw. Four tiles at 43.9<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>49.2 dB PSNR.</p>
-                    <span class="sy-more">Open</span>
-                </div>
-            </a>
-            <a class="card card--link" href="benchmarks/low-bandwidth/index.html" data-reveal>
-                <img src="benchmarks/low-bandwidth/media/hero.jpg" alt="" loading="lazy" width="1440" height="810">
-                <div class="card-body">
-                    <div class="card-num">1:50</div>
-                    <h3>Low Bandwidth</h3>
-                    <p>Grayscale video at 27 kbit/s. Four fast-moving 320×180 scenes at 38.2<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>43.5 dB PSNR.</p>
-                    <span class="sy-more">Open</span>
-                </div>
-            </a>
         </div>
     </div>
 </section>
@@ -387,6 +277,149 @@
                 <li><b>FPGAs</b> in the payload</li>
                 <li><b>Adaptable hardware</b> matched to the platform</li>
             </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Applications -->
+<section class="band band--alt" id="applications" aria-labelledby="apps-title">
+    <div class="container">
+        <div class="head" data-reveal>
+            <h2 id="apps-title">Built for Every System That Sends <em>Video<span class="sep" aria-hidden="true"></span>Imagery and Sensor Data</em>.</h2>
+        </div>
+        <ul class="systems">
+            <li class="system" data-reveal>
+                <button class="system-btn" type="button" aria-expanded="false" aria-controls="sd-interceptors">
+                    <span class="system-media"><span class="system-icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3"/><path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3"/><path d="M14 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg></span><img src="assets/img/apps/sys-interceptor.jpg" alt="An interceptor missile launching from a mobile launcher" loading="lazy" width="800" height="600"></span>
+                    <span class="system-name">Interceptors</span>
+                </button>
+                <div class="system-drop" id="sd-interceptors">
+                    <div class="sd-in">
+                        <p class="sd-name" aria-hidden="true">Interceptors</p>
+                        <p class="sd-prob">The seeker sees 48 Mbit/s. The link carries 10.</p>
+                        <p class="sd-sol"><strong>49%</strong> less bitrate than H.264</p>
+                        <p class="sd-note">Missile clip, same PSNR</p>
+                        <a class="sd-link" href="benchmarks/drone/index.html">See the benchmark<span aria-hidden="true"> ›</span></a>
+                    </div>
+                </div>
+            </li>
+            <li class="system" data-reveal>
+                <button class="system-btn" type="button" aria-expanded="false" aria-controls="sd-satellites">
+                    <span class="system-media"><span class="system-icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.707 6.293l2.586 -2.586a1 1 0 0 1 1.414 0l5.586 5.586a1 1 0 0 1 0 1.414l-2.586 2.586a1 1 0 0 1 -1.414 0l-5.586 -5.586a1 1 0 0 1 0 -1.414"/><path d="M6 10l-3 3l3 3l3 -3"/><path d="M10 6l3 -3l3 3l-3 3"/><path d="M12 12l1.5 1.5"/><path d="M14.5 17a2.5 2.5 0 0 0 2.5 -2.5"/><path d="M15 21a6 6 0 0 0 6 -6"/></svg></span><img src="assets/img/apps/sys-satellite.jpg?v=3" alt="A navigation satellite in orbit above Earth" loading="lazy" width="800" height="600"></span>
+                    <span class="system-name">Satellites</span>
+                </button>
+                <div class="system-drop" id="sd-satellites">
+                    <div class="sd-in">
+                        <p class="sd-name" aria-hidden="true">Satellites</p>
+                        <p class="sd-prob">Only 2% of collected imagery reaches the ground.</p>
+                        <p class="sd-sol"><strong>5.4<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>8.0×</strong> smaller than raw</p>
+                        <p class="sd-note">Four 12-bit tiles</p>
+                        <a class="sd-link" href="benchmarks/image-lab/index.html">See the benchmark<span aria-hidden="true"> ›</span></a>
+                    </div>
+                </div>
+            </li>
+            <li class="system" data-reveal>
+                <button class="system-btn" type="button" aria-expanded="false" aria-controls="sd-drones">
+                    <span class="system-media"><span class="system-icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10h4v4h-4l0 -4"/><path d="M10 10l-3.5 -3.5"/><path d="M9.96 6a3.5 3.5 0 1 0 -3.96 3.96"/><path d="M14 10l3.5 -3.5"/><path d="M18 9.96a3.5 3.5 0 1 0 -3.96 -3.96"/><path d="M14 14l3.5 3.5"/><path d="M14.04 18a3.5 3.5 0 1 0 3.96 -3.96"/><path d="M10 14l-3.5 3.5"/><path d="M6 14.04a3.5 3.5 0 1 0 3.96 3.96"/></svg></span><img src="assets/img/apps/sys-drone.jpg?v=2" alt="A quadcopter drone flying in the sky" loading="lazy" width="800" height="600"></span>
+                    <span class="system-name">Drones</span>
+                </button>
+                <div class="system-drop" id="sd-drones">
+                    <div class="sd-in">
+                        <p class="sd-name" aria-hidden="true">Drones</p>
+                        <p class="sd-prob">The link drops from 10.8 to 3.3 Mbit/s at 4 miles.</p>
+                        <p class="sd-sol"><strong>48<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>58%</strong> less bitrate than H.265</p>
+                        <p class="sd-note">Three drone scenes, same PSNR</p>
+                        <a class="sd-link" href="benchmarks/venice/index.html">See the benchmark<span aria-hidden="true"> ›</span></a>
+                    </div>
+                </div>
+            </li>
+            <li class="system" data-reveal>
+                <button class="system-btn" type="button" aria-expanded="false" aria-controls="sd-robots">
+                    <span class="system-media"><span class="system-icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -4"/><path d="M12 2v2"/><path d="M9 12v9"/><path d="M15 12v9"/><path d="M5 16l4 -2"/><path d="M15 14l4 2"/><path d="M9 18h6"/><path d="M10 8v.01"/><path d="M14 8v.01"/></svg></span><img src="assets/img/apps/sys-robot.jpg?v=4" alt="A humanoid robot standing against a white wall" loading="lazy" width="800" height="600"></span>
+                    <span class="system-name">Robots</span>
+                </button>
+                <div class="system-drop" id="sd-robots">
+                    <div class="sd-in">
+                        <p class="sd-name" aria-hidden="true">Robots</p>
+                        <p class="sd-prob">Driven by video over links as thin as 10 Mbit/s.</p>
+                        <p class="sd-sol"><strong>HD</strong> that fits the link</p>
+                    </div>
+                </div>
+            </li>
+            <li class="system" data-reveal>
+                <button class="system-btn" type="button" aria-expanded="false" aria-controls="sd-boats">
+                    <span class="system-media"><span class="system-icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-6h8l4 6"/><path d="M7 7v-4h-1"/></svg></span><img src="assets/img/apps/sys-boat.jpg?v=2" alt="An unmanned surface vessel at sea" loading="lazy" width="800" height="600"></span>
+                    <span class="system-name">Boats</span>
+                </button>
+                <div class="system-drop" id="sd-boats">
+                    <div class="sd-in">
+                        <p class="sd-name" aria-hidden="true">Boats</p>
+                        <p class="sd-prob">Beyond 17 km, video goes by satellite at up to $6 per GB.</p>
+                        <p class="sd-sol"><strong>Fewer bytes</strong> per hour of video</p>
+                    </div>
+                </div>
+            </li>
+            <li class="system" data-reveal>
+                <button class="system-btn" type="button" aria-expanded="false" aria-controls="sd-security">
+                    <span class="system-media"><span class="system-icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2"/><path d="M8 14a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M19 7v7a7 7 0 0 1 -14 0v-7"/><path d="M12 14l.01 0"/></svg></span><img src="assets/img/apps/sys-security.jpg?v=2" alt="A security camera against a blue sky" loading="lazy" width="800" height="600"></span>
+                    <span class="system-name">Security</span>
+                </button>
+                <div class="system-drop" id="sd-security">
+                    <div class="sd-in">
+                        <p class="sd-name" aria-hidden="true">Security</p>
+                        <p class="sd-prob">One camera writes 1.3 TB of video a month.</p>
+                        <p class="sd-sol"><strong>Less storage</strong> for the same footage</p>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- Benchmarks -->
+<section class="band" id="benchmarks" aria-labelledby="bench-title">
+    <div class="container">
+        <div class="head" data-reveal>
+            <h2 id="bench-title">Check the Results Yourself.</h2>
+            <p>Each comparison can be inspected frame by frame.</p>
+        </div>
+        <div class="cards cards--4">
+            <a class="card card--link" href="benchmarks/venice/index.html" data-reveal>
+                <img src="benchmarks/venice/media/hero.jpg" alt="" loading="lazy" width="1440" height="810">
+                <div class="card-body">
+                    <div class="card-num">48<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>58%</div>
+                    <h3>Drone</h3>
+                    <p>Video codec vs H.265. Three drone scenes at the same PSNR.</p>
+                    <span class="sy-more">Open</span>
+                </div>
+            </a>
+            <a class="card card--link" href="benchmarks/drone/index.html" data-reveal>
+                <img src="benchmarks/drone/media/hero.jpg" alt="" loading="lazy" width="1440" height="900">
+                <div class="card-body">
+                    <div class="card-num">49%</div>
+                    <h3>Missile</h3>
+                    <p>Video codec vs H.264. One 1920×1200 missile clip at 38.2 dB PSNR.</p>
+                    <span class="sy-more">Open</span>
+                </div>
+            </a>
+            <a class="card card--link" href="benchmarks/image-lab/index.html" data-reveal>
+                <img src="benchmarks/image-lab/assets/card.jpg" alt="" loading="lazy" width="1188" height="648">
+                <div class="card-body">
+                    <div class="card-num">5.4<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>8.0×</div>
+                    <h3>Satellite</h3>
+                    <p>Image codec vs packed 12-bit raw. Four tiles at 43.9<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>49.2 dB PSNR.</p>
+                    <span class="sy-more">Open</span>
+                </div>
+            </a>
+            <a class="card card--link" href="benchmarks/low-bandwidth/index.html" data-reveal>
+                <img src="benchmarks/low-bandwidth/media/hero.jpg" alt="" loading="lazy" width="1440" height="810">
+                <div class="card-body">
+                    <div class="card-num">1:50</div>
+                    <h3>Low Bandwidth</h3>
+                    <p>Grayscale video at 27 kbit/s. Four fast-moving 320×180 scenes at 38.2<span class="sep" aria-hidden="true"></span><span class="sy-sr-only"> to </span>43.5 dB PSNR.</p>
+                    <span class="sy-more">Open</span>
+                </div>
+            </a>
         </div>
     </div>
 </section>
@@ -548,8 +581,9 @@
             <div>
                 <h2>Company</h2>
                 <ul>
-                    <li><a href="#applications">Applications</a></li>
+                    <li><a href="#about">About</a></li>
                     <li><a href="#codecs">Codecs</a></li>
+                    <li><a href="#applications">Applications</a></li>
                     <li><a href="#team">Team</a></li>
                 </ul>
             </div>
