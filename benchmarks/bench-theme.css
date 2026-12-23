@@ -305,3 +305,19 @@ h1 span, .sy-lab .stat b, .sy-lab .big-number, .sy-sntv .sntv .metric-main {
     -webkit-text-fill-color: initial;
 }
 .hero-sub .sep { width: 0.55em; height: 0.55em; margin: 0 0.5em 0 0.3em; vertical-align: 0.05em; }
+
+/* Hero picture overlay (was inline on each page) */
+.panel-hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.92) 15%, rgba(0,0,0,0.78) 55%, rgba(0,0,0,0.30)); }
+
+/* ── Bright theme (v6) ─────────── */
+:root:where([data-theme="light"]) { --lime: #6E9A00; }
+:where(html[data-theme="light"]) .sy-lab .hero:before {
+    background: linear-gradient(90deg, rgba(255,255,255,0.96) 15%, rgba(255,255,255,0.82) 55%, rgba(255,255,255,0.35)), var(--hero) !important;
+}
+:where(html[data-theme="light"]) h1 span,
+:where(html[data-theme="light"]) .sy-lab .stat b,
+:where(html[data-theme="light"]) .sy-lab .big-number,
+:where(html[data-theme="light"]) .sy-sntv .sntv .metric-main { filter: drop-shadow(0 0 16px rgba(159, 201, 10, 0.18)); }
+:where(html[data-theme="light"]) .panel-hero,
+:where(html[data-theme="light"]) .sy-lab .hero { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
+:where(html[data-theme="light"]) .panel-hero-bg::after { background: linear-gradient(90deg, rgba(255,255,255,0.96) 15%, rgba(255,255,255,0.82) 55%, rgba(255,255,255,0.35)); }

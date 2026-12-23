@@ -902,3 +902,119 @@ main:focus { outline: none; }
     .about-shot img { transition: none; }
     .about-shot:hover img { transform: none; }
 }
+
+/* ============================================================
+   Bright theme (v6): the v5 layout in v3's white and silver.
+   The hero stays dark over the video; everything below it is
+   repainted for a light page. These rules override the v5 dark
+   values above.
+   ============================================================ */
+:where(html[data-theme="light"]) /* Bands: white and silver,
+:where(html[data-theme="light"]) with a faint lime light */
+.band:not(.band--alt):not(.band--partners) {
+    background:
+        radial-gradient(ellipse 60% 55% at 12% 0%, rgba(159, 201, 10, 0.08), transparent 70%),
+        radial-gradient(ellipse 55% 50% at 92% 100%, rgba(111, 163, 20, 0.06), transparent 70%),
+        linear-gradient(180deg, #FFFFFF 0%, #FCFDF8 100%);
+}
+:where(html[data-theme="light"]) .band--alt {
+    background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(159, 201, 10, 0.12), transparent 72%),
+        radial-gradient(ellipse 45% 40% at 100% 100%, rgba(111, 163, 20, 0.06), transparent 70%),
+        var(--color-bg-alt);
+}
+:where(html[data-theme="light"]) .band:not(.band--alt):not(.band--partners)::before { background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1.2px); }
+:where(html[data-theme="light"]) .band--figures { border-block: 1px solid var(--color-line-soft); }
+:where(html[data-theme="light"]) .band--partners { border-top: 1px solid var(--color-line-soft); border-bottom: 0; }
+:where(html[data-theme="light"]) /* Green type: softer glow on white */
+.head h2 em,
+:where(html[data-theme="light"]) .cta h2 em,
+:where(html[data-theme="light"]) .evaluate-intro h2 em { filter: none; }
+:where(html[data-theme="light"]) .figure-num,
+:where(html[data-theme="light"]) .card-num,
+:where(html[data-theme="light"]) .card-fig b { filter: none; }
+:where(html[data-theme="light"]) /* Card frames: lime-to-grey hairline,
+:where(html[data-theme="light"]) white mat */
+.card,
+:where(html[data-theme="light"]) .tile,
+:where(html[data-theme="light"]) .step:not(.is-final),
+:where(html[data-theme="light"]) .person,
+:where(html[data-theme="light"]) .hw,
+:where(html[data-theme="light"]) .eval-form,
+:where(html[data-theme="light"]) .explain div {
+    --frame: linear-gradient(135deg, rgba(110, 154, 0, 0.75) 0%, rgba(0, 0, 0, 0.12) 28%, rgba(0, 0, 0, 0.08) 64%, rgba(110, 154, 0, 0.45) 100%);
+    background: #FFFFFF;
+    box-shadow: var(--shadow);
+}
+:where(html[data-theme="light"]) .band--alt .card,
+:where(html[data-theme="light"]) .band--alt .tile,
+:where(html[data-theme="light"]) .band--alt .person,
+:where(html[data-theme="light"]) .band--alt .hw,
+:where(html[data-theme="light"]) .band--alt .step:not(.is-final),
+:where(html[data-theme="light"]) .band--alt .explain div { --card-bg: #FFFFFF; }
+:where(html[data-theme="light"]) .card--link:hover,
+:where(html[data-theme="light"]) .card--link:focus-visible,
+:where(html[data-theme="light"]) .person:hover {
+    --frame: linear-gradient(135deg, #9FC90A 0%, #7DA912 35%, #6E9A00 65%, #4D6B00 100%);
+}
+:where(html[data-theme="light"]) .card--link:hover {
+    --grad-hairline: linear-gradient(160deg, rgba(110, 154, 0, 0.95) 0%, rgba(110, 154, 0, 0.35) 40%, rgba(0, 0, 0, 0.06) 100%);
+    filter: drop-shadow(0 18px 40px rgba(77, 107, 0, 0.14));
+}
+:where(html[data-theme="light"]) .card-kicker { color: var(--color-accent-ink); background: rgba(159, 201, 10, 0.14); box-shadow: inset 0 0 0 1px rgba(77, 107, 0, 0.30); }
+:where(html[data-theme="light"]) /* Applications: white mats and panels */
+.system-media {
+    background: linear-gradient(135deg, rgba(110, 154, 0, 0.75) 0%, rgba(0, 0, 0, 0.12) 30%, rgba(0, 0, 0, 0.08) 62%, rgba(110, 154, 0, 0.45) 100%);
+}
+:where(html[data-theme="light"]) .system-media img { background: #FFFFFF; }
+:where(html[data-theme="light"]) .system:hover .system-media,
+:where(html[data-theme="light"]) .system.is-open .system-media,
+:where(html[data-theme="light"]) .system:has(:focus-visible) .system-media {
+    background: linear-gradient(135deg, #9FC90A 0%, #7DA912 35%, #6E9A00 65%, #4D6B00 100%);
+}
+:where(html[data-theme="light"]) .system:hover .system-name,
+:where(html[data-theme="light"]) .system.is-open .system-name,
+:where(html[data-theme="light"]) .system:has(:focus-visible) .system-name {
+    color: var(--color-accent-ink); background: #FFFFFF;
+}
+:where(html[data-theme="light"]) .system-drop {
+    background: radial-gradient(120% 70% at 50% 0%, rgba(159, 201, 10, 0.14), transparent 70%), #FFFFFF;
+    box-shadow: none;
+}
+:where(html[data-theme="light"]) .sd-sol { border-top-color: var(--color-line-soft); }
+:where(html[data-theme="light"]) /* How it works: pale lime → full lime,
+:where(html[data-theme="light"]) all with dark type */
+.pstep-card {
+    background:
+        linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+        linear-gradient(135deg, rgba(110, 154, 0, 0.75) 0%, rgba(0, 0, 0, 0.12) 28%, rgba(0, 0, 0, 0.08) 64%, rgba(110, 154, 0, 0.45) 100%) border-box;
+}
+:where(html[data-theme="light"]) .pstep.is-next .pstep-card {
+    background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, linear-gradient(160deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.06)) border-box;
+}
+:where(html[data-theme="light"]) .pstep-drop { background: radial-gradient(120% 70% at 50% 0%, rgba(159, 201, 10, 0.14), transparent 70%), #FFFFFF; }
+:where(html[data-theme="light"]) .psteps .pstep:nth-child(1) .pstep-card { background: linear-gradient(135deg, #F4F9E4, #EAF4CC) padding-box, linear-gradient(135deg, rgba(110, 154, 0, 0.55), rgba(110, 154, 0, 0.25)) border-box; }
+:where(html[data-theme="light"]) .psteps .pstep:nth-child(2) .pstep-card { background: linear-gradient(135deg, #E2F2A8, #D2EB80); border-color: transparent; }
+:where(html[data-theme="light"]) .psteps .pstep:nth-child(3) .pstep-card { background: linear-gradient(135deg, #C6E64A, #AED524); border-color: transparent; }
+:where(html[data-theme="light"]) .psteps .pstep:nth-child(4) .pstep-card { background: linear-gradient(135deg, #A6D111, #86B40E); border-color: transparent; }
+:where(html[data-theme="light"]) .psteps .pstep:nth-child(n) .pstep-title { color: #1D1D1F; }
+:where(html[data-theme="light"]) .psteps .pstep:nth-child(-n + 2) .pstep-when,
+:where(html[data-theme="light"]) .psteps .pstep:nth-child(-n + 2) .pstep-ico { color: #3A5200; }
+:where(html[data-theme="light"]) .psteps .pstep:nth-child(n + 3) .pstep-when,
+:where(html[data-theme="light"]) .psteps .pstep:nth-child(n + 3) .pstep-ico { color: #10140A; }
+:where(html[data-theme="light"]) /* Trusted by: dark logos on white */
+.trusted-word { color: var(--color-text); }
+:where(html[data-theme="light"]) .trusted-logos img { filter: brightness(0); }
+:where(html[data-theme="light"]) /* Results bars and tooltips */
+.compare-track { background: #E8E8ED; }
+:where(html[data-theme="light"]) .compare-fill { background: #AEAEB2; }
+:where(html[data-theme="light"]) .term-tip { background: #FFFFFF; color: var(--color-text-muted); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14), inset 0 0 0 1px var(--color-line-soft); }
+:where(html[data-theme="light"]) /* Team and form */
+.person .li:hover,
+:where(html[data-theme="light"]) .person .li:focus-visible { color: #0A66C2; }
+:where(html[data-theme="light"]) .field input,
+:where(html[data-theme="light"]) .field select,
+:where(html[data-theme="light"]) .field textarea { background: #FFFFFF; border-color: var(--color-line); }
+:where(html[data-theme="light"]) .field input:hover,
+:where(html[data-theme="light"]) .field select:hover,
+:where(html[data-theme="light"]) .field textarea:hover { border-color: var(--color-text); }

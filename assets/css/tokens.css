@@ -133,3 +133,37 @@
     --control-h: 44px;
     --control-h-sm: 36px;
 }
+
+/* ── Bright theme (19:00–07:00, set by the script in each page head): the v6 colours ── */
+:root:where([data-theme="light"]) {
+    color-scheme: light;
+    --color-bg: #FFFFFF;
+    --color-bg-alt: #F5F5F7;
+    --color-bg-deep: #F5F5F7;
+    --color-surface: #FFFFFF;
+    --color-surface-alt: #F5F5F7;
+    --color-surface-2: #FFFFFF;
+    --color-surface-solid: #FFFFFF;
+    --color-navy: #1D1D1F;
+    --color-navy-mid: #F5F5F7;
+    --color-line: #D2D2D7;
+    --color-line-soft: rgba(0, 0, 0, 0.08);
+    --color-line-strong: #86868B;
+    --color-text: #1D1D1F;
+    --color-text-muted: #37373A;
+    --color-text-subtle: #37373A;
+    --color-text-faint: #5A5A5F;
+    --color-link: #4D6B00;
+    --color-link-hover: #3A5200;
+    --color-accent-ink: #4D6B00;
+    --color-accent-tint: rgba(159, 201, 10, 0.14);
+    --color-accent-line: rgba(77, 107, 0, 0.35);
+    --color-danger: #B64400;
+    --color-danger-tint: rgba(182, 68, 0, 0.10);
+    --color-reference: #86868B;
+    --color-scrim: rgba(255, 255, 255, 0.78);
+    --grad-lime: linear-gradient(100deg, #7FA80E 0%, #5E8504 40%, #4D6B00 70%, #3A5200 100%);
+    --grad-hairline: linear-gradient(160deg, rgba(110, 154, 0, 0.55) 0%, rgba(0, 0, 0, 0.10) 35%, rgba(0, 0, 0, 0.05) 100%);
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.10);
+}

@@ -21,9 +21,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css?v=9">
-<link rel="stylesheet" href="assets/css/chrome.css?v=10">
-<link rel="stylesheet" href="assets/css/site.css?v=47">
+<script>!function(d){var m=/[?&]theme=(light|dark)\b/.exec(location.search),h=new Date().getHours(),t=m?m[1]:(h>=7&&h<19?"dark":"light");d.setAttribute("data-theme",t);var c=document.querySelector('meta[name="theme-color"]');if(c)c.content=t==="light"?"#FFFFFF":"#000000"}(document.documentElement)</script>
+<link rel="stylesheet" href="assets/css/tokens.css?v=t1">
+<link rel="stylesheet" href="assets/css/chrome.css?v=t1">
+<link rel="stylesheet" href="assets/css/site.css?v=t1">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -33,7 +34,7 @@
 <header class="sy-nav sy-nav--overlay" id="nav">
     <div class="sy-nav-in">
         <a class="sy-logo" href="#top" aria-label="Sentaya AI, back to top">
-            <img src="assets/img/SentayaLogoDeckNeg.png" alt="Sentaya AI" width="216" height="28">
+            <img class="logo-dark" src="assets/img/SentayaLogoDeckNeg.png" alt="Sentaya AI" width="216" height="28"><img class="logo-light" src="assets/img/SentayaLogoDeckPos.png" alt="Sentaya AI" width="216" height="28">
         </a>
         <nav class="sy-menu" aria-label="Primary">
             <ul class="sy-links" id="menu">
@@ -564,7 +565,7 @@
     <div class="sy-footer-in">
         <div class="sy-footer-top">
             <div>
-                <img src="assets/img/SentayaLogoDeckNeg.png" alt="Sentaya AI" width="216" height="28" loading="lazy">
+                <img class="logo-dark" src="assets/img/SentayaLogoDeckNeg.png" alt="Sentaya AI" width="216" height="28" loading="lazy"><img class="logo-light" src="assets/img/SentayaLogoDeckPos.png" alt="Sentaya AI" width="216" height="28" loading="lazy">
                 <p class="sy-footer-tagline">AI Compression for Mission Video, Imagery and Sensor Data.</p>
             </div>
             <div>
