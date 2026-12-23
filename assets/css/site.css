@@ -112,7 +112,7 @@ main:focus { outline: none; }
 }
 .hero .hero-text { max-width: 1320px; container-type: inline-size; }
 /* Both title lines scale with the text box, so the green line always fits on one row */
-.hero .hero-text h1 { font-size: clamp(15px, 4.2cqi, 64px); }
+.hero .hero-text h1 { font-size: clamp(19px, 5.6cqi, 82px); }
 .hero-sub, .hero .hero-actions { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0 12px rgba(0, 0, 0, 0.6); }
 .hero .hero-actions { margin-top: clamp(var(--space-10), 4vw, var(--space-12)); }
 @media (max-width: 760px) {
